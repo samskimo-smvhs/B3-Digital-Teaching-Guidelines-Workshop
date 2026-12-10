@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" style="font-size: 17px;">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
   <title>115年中小學教師數位與AI教學指引｜核心導讀與自評系統</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,13 +18,13 @@
       theme: {
         extend: {
           colors: {
-            forest: '#14362B',
-            forestLight: '#1E4D3D',
-            gold: '#C89B3C',
-            goldBright: '#D4AF37',
-            paper: '#FAF9F6',
-            ink: '#1E293B',
-            roseWarn: '#E11D48',
+            emeraldDeep: '#0f3d33',
+            emeraldMid: '#145345',
+            warmGold: '#c59638',
+            goldAccent: '#d97706',
+            paper: '#faf9f5',
+            charcoal: '#1c1917',
+            crimson: '#dc2626',
           },
           fontFamily: {
             sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
@@ -36,18 +36,21 @@
   </script>
 
   <style>
-    html, body {
-      background-color: #FAF9F6;
-      color: #1E293B;
+    html {
+      scroll-behavior: smooth;
+      transition: font-size 0.2s ease;
+    }
+    body {
+      background-color: #faf9f5;
+      color: #1c1917;
       font-family: 'Noto Sans TC', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-height: 1.7;
     }
-
     button {
       -webkit-tap-highlight-color: transparent;
     }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -55,24 +58,23 @@
     .animate-fade {
       animation: fadeIn 0.25s ease-out forwards;
     }
-
     @keyframes pulseError {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
     }
     .highlight-missing {
-      border-color: #E11D48 !important;
+      border-color: #dc2626 !important;
       animation: pulseError 1s ease-in-out 2;
     }
 
-    /* 3D 翻翻卡樣式 */
+    /* 加大版 3D 翻翻卡（確保大字體不溢出） */
     .flip-scene {
-      perspective: 1000px;
+      perspective: 1100px;
     }
     .flip-card-inner {
       position: relative;
       width: 100%;
-      min-height: 176px;
+      min-height: 235px;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
@@ -84,8 +86,8 @@
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 1rem;
-      padding: 1.15rem;
+      border-radius: 1.25rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -93,31 +95,50 @@
     .flip-face-back {
       transform: rotateY(180deg);
     }
+
+    /* 橫向捲動隱藏捲軸 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 頂部固定導覽列 ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-forest text-goldBright font-serif font-extrabold text-sm tracking-tight shrink-0 shadow-sm border border-gold/40">115</span>
-        <div>
-          <h1 class="font-extrabold text-base sm:text-lg text-forest leading-tight">115 數位與AI教學指引</h1>
-          <p class="text-[11px] text-slate-500">核心導讀・情境自評・專屬證書</p>
+  <!-- ==================== 頂部固定導覽列（含字體大小切換器） ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 space-y-2.5">
+      <!-- 第一列：標題 + 字體大小切換器 -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emeraldDeep text-warmGold font-serif font-extrabold text-sm shrink-0 shadow-sm border border-warmGold/40">115</span>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-base sm:text-lg text-emeraldDeep leading-tight truncate">115年數位與AI教學指引</h1>
+            <p class="text-[13px] text-stone-500 truncate">核心導讀・情境自評・專屬證書</p>
+          </div>
+        </div>
+
+        <!-- 字體大小切換器 A / A+ / A++ -->
+        <div class="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 shrink-0" role="group" aria-label="字體大小切換">
+          <button type="button" id="fs-btn-17" onclick="setFontSize(17)" class="min-h-[36px] px-2.5 rounded-lg text-xs font-bold transition-all">A</button>
+          <button type="button" id="fs-btn-19" onclick="setFontSize(19)" class="min-h-[36px] px-2.5 rounded-lg text-sm font-bold transition-all">A+</button>
+          <button type="button" id="fs-btn-21" onclick="setFontSize(21)" class="min-h-[36px] px-2.5 rounded-lg text-base font-bold transition-all">A++</button>
         </div>
       </div>
 
-      <!-- 三大主頁籤（Mobile-First，最小高度 52px） -->
-      <nav class="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto">
-        <button type="button" id="nav-guide" onclick="switchTab('guide')" class="min-h-[52px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1">
+      <!-- 第二列：三大主頁籤（觸控目標 >= 48px） -->
+      <nav class="grid grid-cols-3 gap-1.5">
+        <button type="button" id="nav-guide" onclick="switchTab('guide')" class="min-h-[48px] px-2 rounded-xl text-[15px] sm:text-base font-bold transition-all flex items-center justify-center gap-1.5">
           <span>核心導讀</span>
         </button>
-        <button type="button" id="nav-quiz" onclick="switchTab('quiz')" class="min-h-[52px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1">
+        <button type="button" id="nav-quiz" onclick="switchTab('quiz')" class="min-h-[48px] px-2 rounded-xl text-[15px] sm:text-base font-bold transition-all flex items-center justify-center gap-1.5">
           <span>自評測驗</span>
         </button>
-        <button type="button" id="nav-admin" onclick="switchTab('admin')" class="min-h-[52px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button type="button" id="nav-admin" onclick="switchTab('admin')" class="min-h-[48px] px-2 rounded-xl text-[15px] sm:text-base font-bold transition-all flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span>管理者後台</span>
@@ -127,16 +148,16 @@
   </header>
 
   <!-- ==================== 主內容區 ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- ========================================================== -->
-    <!-- 分頁一：5–10 分鐘核心導讀（主視覺 + 五大互動模組）          -->
+    <!-- 分頁一：5–10 分鐘核心導讀（主視覺 + 五大多元互動模組）        -->
     <!-- ========================================================== -->
     <section id="tab-guide" class="animate-fade space-y-6">
 
       <!-- 1. 手機直式版 Hero (< md)：全寬不裁切直式海報 + 雙大按鈕 -->
-      <div class="md:hidden space-y-3.5">
-        <div id="hero-mobile-img-wrap" class="w-full rounded-2xl shadow-lg overflow-hidden bg-forest ring-1 ring-gold/30">
+      <div class="md:hidden space-y-4">
+        <div id="hero-mobile-img-wrap" class="w-full rounded-2xl shadow-lg overflow-hidden bg-emeraldDeep ring-1 ring-warmGold/40">
           <img
             src="https://drive.google.com/thumbnail?id=1_b7sJHklMo9VbLXv_6sHuOrvWPP0yKdT&sz=w1600"
             alt="115年中小學教師數位與AI教學指引主視覺"
@@ -145,60 +166,60 @@
             class="w-full h-auto block"
           />
         </div>
-        <!-- 手機版極簡深綠暖金文字備援封面 -->
-        <div id="hero-mobile-fallback" class="hidden rounded-2xl bg-gradient-to-br from-forest via-forestLight to-forest text-white p-6 shadow-xl ring-1 ring-gold/40 space-y-3">
-          <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-goldBright/40 text-goldBright text-xs font-bold">以人為中心・慢 AI・人機協作</div>
-          <h2 class="font-serif text-2xl font-bold leading-snug">115年中小學教師<br /><span class="text-goldBright">數位與AI教學指引</span></h2>
-          <p class="text-xs text-slate-200 leading-relaxed">5–10 分鐘掌握全書核心概念，完成 5 分鐘情境自評測驗即可領取專屬通過證書。</p>
+        <!-- 手機版極簡深墨綠暖金文字備援封面 -->
+        <div id="hero-mobile-fallback" class="hidden rounded-2xl bg-gradient-to-br from-emeraldDeep via-emeraldMid to-emeraldDeep text-white p-6 shadow-xl ring-1 ring-warmGold/50 space-y-3">
+          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-warmGold/50 text-amber-200 text-sm font-bold">以人為中心・慢 AI・人機協作</div>
+          <h2 class="font-serif text-2xl font-bold leading-snug">115年中小學教師<br /><span class="text-amber-300">數位與AI教學指引</span></h2>
+          <p class="text-[16px] text-stone-100 leading-relaxed">5–10 分鐘掌握全書核心概念，完成 5 分鐘情境自評測驗即可領取專屬通過證書。</p>
         </div>
         <!-- 手機版雙行動按鈕 -->
-        <div class="grid grid-cols-1 gap-2.5">
-          <button type="button" onclick="scrollToGuideContent()" class="w-full min-h-[52px] px-5 rounded-2xl bg-forest hover:bg-forestLight text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+        <div class="grid grid-cols-1 gap-3">
+          <button type="button" onclick="scrollToGuideContent()" class="w-full min-h-[54px] px-5 rounded-2xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
             <span>📖 開始 5 分鐘導讀</span>
           </button>
-          <button type="button" onclick="switchTab('quiz')" class="w-full min-h-[52px] px-5 rounded-2xl bg-gold hover:bg-amber-700 text-forest font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+          <button type="button" onclick="switchTab('quiz')" class="w-full min-h-[54px] px-5 rounded-2xl bg-warmGold hover:bg-goldAccent text-emeraldDeep font-extrabold text-base shadow-md transition-all flex items-center justify-center gap-2">
             <span>🎓 直接進入自評測驗</span>
           </button>
         </div>
       </div>
 
       <!-- 2. 電腦／平板雙欄雜誌風 Hero (>= md) -->
-      <div class="hidden md:grid md:grid-cols-12 gap-7 items-center rounded-3xl bg-gradient-to-br from-forest via-forestLight to-forest text-white p-8 lg:p-10 shadow-xl ring-1 ring-gold/30 relative overflow-hidden">
-        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-gold/10 pointer-events-none"></div>
+      <div class="hidden md:grid md:grid-cols-12 gap-8 items-center rounded-3xl bg-gradient-to-br from-emeraldDeep via-emeraldMid to-emeraldDeep text-white p-8 lg:p-10 shadow-xl ring-1 ring-warmGold/40 relative overflow-hidden">
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-warmGold/10 pointer-events-none"></div>
         <!-- 左欄 -->
         <div class="md:col-span-7 space-y-5 relative z-10">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-goldBright/40 text-goldBright text-xs font-bold tracking-wide">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-warmGold/50 text-amber-200 text-sm font-bold tracking-wide">
             以人為中心・慢 AI・人機協作
           </div>
           <div>
-            <p class="text-xs font-semibold tracking-widest text-emerald-200/90 uppercase">Ministry of Education 115 Digital &amp; AI Guide</p>
+            <p class="text-sm font-semibold tracking-widest text-emerald-200 uppercase">Ministry of Education 115 Digital &amp; AI Guide</p>
             <h2 class="font-serif text-3xl lg:text-4xl font-bold leading-tight mt-2">
               115年中小學教師<br />
-              <span class="text-goldBright">數位與AI教學指引</span>
+              <span class="text-amber-300">數位與AI教學指引</span>
             </h2>
-            <p class="text-sm text-slate-200/90 mt-3 leading-relaxed">
-              濃縮 188 頁官方指引精華，透過五大互動導讀模組與教學現場情境自評，協助教師快速掌握 AI 代理人監督、課堂紅黃綠燈與法規倫理。
+            <p class="text-base text-stone-100 mt-3 leading-relaxed">
+              濃縮 188 頁官方指引精華，透過五大多元互動導讀與教學現場情境自評，協助教師輕鬆掌握 AI 代理人監督、課堂紅黃綠燈與法規倫理。
             </p>
           </div>
           <div class="grid grid-cols-3 gap-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
-              <div class="text-base font-extrabold text-goldBright">5–10 分鐘</div>
-              <div class="text-[11px] text-slate-200 mt-0.5">五大模組核心導讀</div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-lg font-extrabold text-amber-300">5–10 分鐘</div>
+              <div class="text-sm text-stone-200 mt-0.5">五大互動模組</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
-              <div class="text-base font-extrabold text-goldBright">10+4 題</div>
-              <div class="text-[11px] text-slate-200 mt-0.5">情境測驗與素養自評</div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-lg font-extrabold text-amber-300">10 + 4 題</div>
+              <div class="text-sm text-stone-200 mt-0.5">情境測驗自評</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10">
-              <div class="text-base font-extrabold text-goldBright">專屬證書</div>
-              <div class="text-[11px] text-slate-200 mt-0.5">完賽即時套印下載</div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-lg font-extrabold text-amber-300">專屬證書</div>
+              <div class="text-sm text-stone-200 mt-0.5">完賽即時套印</div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="button" onclick="scrollToGuideContent()" class="min-h-[52px] px-6 rounded-xl bg-goldBright hover:bg-gold text-forest font-extrabold text-sm shadow-md transition-all">
+            <button type="button" onclick="scrollToGuideContent()" class="min-h-[54px] px-6 rounded-xl bg-warmGold hover:bg-goldAccent text-emeraldDeep font-extrabold text-base shadow-md transition-all">
               📖 開始 5 分鐘導讀
             </button>
-            <button type="button" onclick="switchTab('quiz')" class="min-h-[52px] px-6 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition-all">
+            <button type="button" onclick="switchTab('quiz')" class="min-h-[54px] px-6 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-base transition-all">
               🎓 直接進入自評測驗 →
             </button>
           </div>
@@ -211,266 +232,305 @@
               alt="115年中小學教師數位與AI教學指引主視覺"
               data-fallback-step="0"
               onerror="handleHeroImgError(this, 'hero-desktop-fallback')"
-              class="max-h-[450px] w-auto mx-auto object-contain rounded-2xl shadow-2xl ring-1 ring-goldBright/30"
+              class="max-h-[460px] w-auto mx-auto object-contain rounded-2xl shadow-2xl ring-1 ring-warmGold/40"
             />
           </div>
-          <div id="hero-desktop-fallback" class="hidden w-full p-8 rounded-2xl bg-white/5 border border-goldBright/30 text-center space-y-2">
-            <div class="text-4xl">📘</div>
-            <div class="font-serif text-lg font-bold text-goldBright">核心導讀與自評系統</div>
-            <div class="text-xs text-slate-300">三民家商黃一軒設計</div>
+          <div id="hero-desktop-fallback" class="hidden w-full p-8 rounded-2xl bg-white/5 border border-warmGold/40 text-center space-y-2">
+            <div class="text-5xl">📘</div>
+            <div class="font-serif text-xl font-bold text-amber-300">核心導讀與自評系統</div>
+            <div class="text-sm text-stone-200">三民家商黃一軒設計</div>
           </div>
         </div>
       </div>
 
       <!-- 導讀進度條與五大模組切換器 -->
-      <div id="guide-start-anchor" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-3.5 scroll-mt-24">
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span id="guide-progress-label" class="text-forest">目前單元：模組 1 / 5（願景與核心精神）</span>
-          <span id="guide-progress-pct" class="text-gold">20%</span>
+      <div id="guide-start-anchor" class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3.5 scroll-mt-32">
+        <div class="flex items-center justify-between text-sm font-bold">
+          <span id="guide-progress-label" class="text-emeraldDeep">單元 1 / 5：願景精神</span>
+          <span id="guide-progress-pct" class="text-warmGold">20%</span>
         </div>
-        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div id="guide-progress-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 20%"></div>
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="guide-progress-bar" class="h-full bg-emeraldDeep rounded-full transition-all duration-300" style="width: 20%"></div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button type="button" id="mod-btn-1" onclick="setModule(1)" class="min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all">
-            <div class="text-[10px] font-bold opacity-75">Module 01</div>
-            <div class="text-xs font-bold leading-tight mt-0.5">願景與核心精神</div>
+        <div class="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <button type="button" id="mod-btn-1" onclick="setModule(1)" class="shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all">
+            <div class="text-xs font-bold opacity-75">01</div>
+            <div class="text-[15px] font-bold whitespace-nowrap">願景精神</div>
           </button>
-          <button type="button" id="mod-btn-2" onclick="setModule(2)" class="min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all">
-            <div class="text-[10px] font-bold opacity-75">Module 02</div>
-            <div class="text-xs font-bold leading-tight mt-0.5">素養與AI代理人</div>
+          <button type="button" id="mod-btn-2" onclick="setModule(2)" class="shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all">
+            <div class="text-xs font-bold opacity-75">02</div>
+            <div class="text-[15px] font-bold whitespace-nowrap">框架與代理人</div>
           </button>
-          <button type="button" id="mod-btn-3" onclick="setModule(3)" class="min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all">
-            <div class="text-[10px] font-bold opacity-75">Module 03</div>
-            <div class="text-xs font-bold leading-tight mt-0.5">實務與平臺選用</div>
+          <button type="button" id="mod-btn-3" onclick="setModule(3)" class="shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all">
+            <div class="text-xs font-bold opacity-75">03</div>
+            <div class="text-[15px] font-bold whitespace-nowrap">教學實務</div>
           </button>
-          <button type="button" id="mod-btn-4" onclick="setModule(4)" class="min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all">
-            <div class="text-[10px] font-bold opacity-75">Module 04</div>
-            <div class="text-xs font-bold leading-tight mt-0.5">七大風險與倫理</div>
+          <button type="button" id="mod-btn-4" onclick="setModule(4)" class="shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all">
+            <div class="text-xs font-bold opacity-75">04</div>
+            <div class="text-[15px] font-bold whitespace-nowrap">七大風險</div>
           </button>
-          <button type="button" id="mod-btn-5" onclick="setModule(5)" class="col-span-2 sm:col-span-1 min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all">
-            <div class="text-[10px] font-bold opacity-75">Module 05</div>
-            <div class="text-xs font-bold leading-tight mt-0.5">專業定位與起點</div>
+          <button type="button" id="mod-btn-5" onclick="setModule(5)" class="shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all">
+            <div class="text-xs font-bold opacity-75">05</div>
+            <div class="text-[15px] font-bold whitespace-nowrap">專業定位</div>
           </button>
         </div>
       </div>
 
-      <!-- 模組 1：願景與核心精神 -->
-      <div id="module-1" class="module-panel animate-fade space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- ==================== 模組 1：震撼數據條 + 快慢 AI 切換開關 + 可展開六大主軸 ==================== -->
+      <div id="module-1" class="module-panel animate-fade space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-6">
           <div>
-            <span class="text-xs font-bold text-gold uppercase tracking-wider">Module 01・第一章</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mt-1">願景與核心精神：以人為中心・慢 AI</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              面對生成式 AI 與代理人浪潮，教育的核心仍在於啟發思考、培養判斷與情感陪伴。指引特別強調<strong>「慢 AI」</strong>精神：不追求讓 AI 加速完成所有任務，而是刻意保留學生提問、查證、討論、修正與反思的時間，經歷必要的認知掙扎。
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-goldAccent text-sm font-bold">Module 01・第一章</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-2">願景與核心精神：以人為中心</h2>
+          </div>
+
+          <!-- 互動元素 1A：OECD 震撼數據條 -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-stone-50 border border-stone-200 space-y-5">
+            <div class="space-y-1">
+              <span class="inline-block px-3 py-0.5 rounded-md bg-crimson text-white text-sm font-bold">OECD 2026 實徵警示</span>
+              <h3 class="text-xl font-bold text-charcoal pt-1">表現與學習的悖論（Performance-Learning Paradox）</h3>
+            </div>
+
+            <div class="space-y-4">
+              <!-- +48% 數據條 -->
+              <div class="space-y-2">
+                <div class="flex items-end justify-between gap-2">
+                  <span class="text-[16px] sm:text-lg font-bold text-emeraldDeep">使用通用型 AI 練習時（表面表現）</span>
+                  <span class="text-2xl sm:text-3xl font-black text-emeraldMid">+48%</span>
+                </div>
+                <div class="w-full h-4 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emeraldDeep to-warmGold rounded-full" style="width: 82%"></div>
+                </div>
+                <p class="text-[15px] text-stone-600">作業與練習看似完成得更快更好，容易產生「我已經學會」的錯覺。</p>
+              </div>
+
+              <!-- -17% 數據條 -->
+              <div class="space-y-2 pt-2 border-t border-stone-200">
+                <div class="flex items-end justify-between gap-2">
+                  <span class="text-[16px] sm:text-lg font-bold text-crimson">移除 AI 後獨立評量（真實內化）</span>
+                  <span class="text-2xl sm:text-3xl font-black text-crimson">-17%</span>
+                </div>
+                <div class="w-full h-4 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-crimson rounded-full" style="width: 34%"></div>
+                </div>
+                <p class="text-[15px] text-stone-700">表現反低於未使用 AI 者！警示<strong>「認知卸載」</strong>與<strong>「虛假精熟」</strong>風險。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 互動元素 1B：快 AI vs. 慢 AI 切換開關 -->
+          <div class="space-y-3.5">
+            <h3 class="text-xl font-bold text-charcoal">切換比較：為什麼指引強調「慢 AI」？</h3>
+            <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-stone-100 border border-stone-200 gap-1.5">
+              <button type="button" id="ai-speed-fast" onclick="switchAiSpeed('fast')" class="min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-bold transition-all">
+                ⚡ 快 AI（外包風險）
+              </button>
+              <button type="button" id="ai-speed-slow" onclick="switchAiSpeed('slow')" class="min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-bold transition-all">
+                🐢 慢 AI（核心精神）
+              </button>
+            </div>
+            <div id="ai-speed-panel" class="p-5 sm:p-6 rounded-2xl border-2 transition-all"></div>
+          </div>
+
+          <!-- 互動元素 1C：AI 人才方舟計畫六大主軸（可點選標籤展開） -->
+          <div class="space-y-3.5 pt-2 border-t border-stone-100">
+            <h3 class="text-xl font-bold text-charcoal">🚢 AI 人才方舟計畫（115–118年）六大主軸</h3>
+            <p class="text-[15px] text-stone-500">點擊下方任一主軸查看重點內容：</p>
+            <div id="ark-pills" class="flex flex-wrap gap-2"></div>
+            <div id="ark-detail-box" class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-[16px] sm:text-lg text-charcoal leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 模組 2：角色切換矩陣 + 垂直時間軸 + 互動紅綠燈燈箱 ==================== -->
+      <div id="module-2" class="module-panel hidden animate-fade space-y-5">
+        <!-- 互動元素 2A：教師 vs 學生素養切換 -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-goldAccent text-sm font-bold">Module 02・第二、三章</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-2">AI 素養框架與人工智慧代理人</h2>
+            <p class="text-[16px] sm:text-lg text-stone-600 mt-2">
+              採<strong>「取得理解 → 深化應用 → 創造轉型」</strong>三層級螺旋式動態發展，允許各面向非同步演進，<strong>不強求全員達最高層級</strong>。
             </p>
           </div>
 
-          <!-- OECD 悖論數據警示卡 -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-roseWarn text-white text-[11px] font-bold">OECD 2026 實徵警示</span>
-              <h3 class="font-bold text-sm text-ink">表現與學習的悖論（Performance-Learning Paradox）</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-4 rounded-xl bg-white border border-rose-100">
-                <div class="text-xs text-slate-500">使用通用型 AI 練習時</div>
-                <div class="text-3xl font-extrabold text-forestLight mt-1">+48%</div>
-                <p class="text-xs text-slate-600 mt-1">作業與練習表面表現大幅提升，看似完成得更快更好。</p>
-              </div>
-              <div class="p-4 rounded-xl bg-white border border-rose-200">
-                <div class="text-xs text-slate-500">移除 AI 後進行獨立評量</div>
-                <div class="text-3xl font-extrabold text-roseWarn mt-1">-17%</div>
-                <p class="text-xs text-slate-600 mt-1">表現反低於未使用 AI 者！警示<strong>認知卸載與虛假精熟</strong>風險。</p>
-              </div>
-            </div>
+          <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-stone-100 border border-stone-200 gap-1.5">
+            <button type="button" id="fw-btn-teacher" onclick="switchFramework('teacher')" class="min-h-[54px] rounded-xl text-[15px] sm:text-base font-bold transition-all">👩‍🏫 教師 AI 素養</button>
+            <button type="button" id="fw-btn-student" onclick="switchFramework('student')" class="min-h-[54px] rounded-xl text-[15px] sm:text-base font-bold transition-all">🎒 學生 AI 素養</button>
+          </div>
+          <div id="fw-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- 互動元素 2B：AI 代理人垂直時間軸 -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-charcoal">🤖 AI 代理人（AI Agent）三階段監督時間軸</h3>
+            <p class="text-[16px] text-stone-600 mt-1">五大應用場景：<span class="font-bold text-emeraldDeep">備課、閱讀提問、寫作回饋、自主學習、學習診斷</span>。</p>
           </div>
 
-          <!-- AI 人才方舟計畫六大主軸 -->
-          <div>
-            <h3 class="font-bold text-sm text-ink mb-2.5">🚢 教育部「AI 人才方舟計畫（115–118年）」六大主軸</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">1. 新一代 AI 學習系統</strong>AI 助教、AI 家教、AI 決策助手與家長 AI 幫手</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">2. 強化科技領域 AI 素養</strong>3–12 年級資訊科技補充教材與教師增能</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">3. 智慧教育師資培育</strong>跨師培聯盟改革與臨床教學實踐支持</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">4. 多元數位教材與平臺</strong>優化因材網、酷英網與生成式互動教材</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">5. 數位內容與一生一機</strong>四年內逐步落實一生一機與校園網路升級</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">6. 教育大數據與數據素養</strong>強化實證決策、學習診斷與精準扶助</div>
+          <div class="relative pl-8 sm:pl-10 space-y-5 before:content-[''] before:absolute before:left-3.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-1 before:bg-emerald-200 before:rounded-full">
+            <div class="relative p-5 rounded-2xl bg-paper border border-stone-200 shadow-sm">
+              <span class="absolute -left-[34px] sm:-left-[40px] top-5 w-8 h-8 rounded-full bg-emeraldDeep text-white text-sm font-extrabold flex items-center justify-center shadow">01</span>
+              <div class="text-lg font-extrabold text-emeraldDeep">使用前：說清楚</div>
+              <p class="text-[16px] text-stone-700 mt-1.5">明確設定任務範圍、可使用資料與停止條件；進行學習診斷前務必<strong>去識別化</strong>，評估個資與學生權益風險。</p>
+            </div>
+            <div class="relative p-5 rounded-2xl bg-paper border border-stone-200 shadow-sm">
+              <span class="absolute -left-[34px] sm:-left-[40px] top-5 w-8 h-8 rounded-full bg-warmGold text-emeraldDeep text-sm font-extrabold flex items-center justify-center shadow">02</span>
+              <div class="text-lg font-extrabold text-goldAccent">使用中：看過程</div>
+              <p class="text-[16px] text-stone-700 mt-1.5">監看代理人的執行步驟與中間結果，不可只看最終答案；發現偏離目標、錯誤或越權時立即停止並接手。</p>
+            </div>
+            <div class="relative p-5 rounded-2xl bg-paper border border-stone-200 shadow-sm">
+              <span class="absolute -left-[34px] sm:-left-[40px] top-5 w-8 h-8 rounded-full bg-crimson text-white text-sm font-extrabold flex items-center justify-center shadow">03</span>
+              <div class="text-lg font-extrabold text-crimson">使用後：再查證</div>
+              <p class="text-[16px] text-stone-700 mt-1.5">複核產出正確性並保留指令與修改紀錄；涉及評量、輔導與學生權益之重要事項，一律由<strong>教師作最終決定</strong>。</p>
             </div>
           </div>
+        </div>
+
+        <!-- 互動元素 2C：互動紅綠燈燈箱模擬器 -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-charcoal">🚦 互動燈箱：課堂 AI 使用「紅黃綠燈」</h3>
+            <p class="text-[15px] text-stone-500 mt-1">點擊下方任一燈號，查看該情境的教學原則與學生標記規範：</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" id="tl-btn-red" onclick="setTrafficLight('red')" class="min-h-[56px] px-4 rounded-2xl border-2 text-base font-extrabold transition-all flex items-center justify-center gap-2">
+              <span>🔴 紅燈：不使用 AI</span>
+            </button>
+            <button type="button" id="tl-btn-yellow" onclick="setTrafficLight('yellow')" class="min-h-[56px] px-4 rounded-2xl border-2 text-base font-extrabold transition-all flex items-center justify-center gap-2">
+              <span>🟡 黃燈：有條件協作</span>
+            </button>
+            <button type="button" id="tl-btn-green" onclick="setTrafficLight('green')" class="min-h-[56px] px-4 rounded-2xl border-2 text-base font-extrabold transition-all flex items-center justify-center gap-2">
+              <span>🟢 綠燈：全面運用</span>
+            </button>
+          </div>
+          <div id="tl-display-panel" class="p-5 sm:p-6 rounded-2xl border-2 transition-all space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- 模組 2：素養框架與 AI 代理人 -->
-      <div id="module-2" class="module-panel hidden animate-fade space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- ==================== 模組 3：PK 對決切換卡 + 五原則互動勾選單 + AIPACK 三段流程卡 ==================== -->
+      <div id="module-3" class="module-panel hidden animate-fade space-y-5">
+        <!-- 互動元素 3A：教育型 vs 通用型 AI PK 對決卡 -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-5">
           <div>
-            <span class="text-xs font-bold text-gold uppercase tracking-wider">Module 02・第二、三章</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mt-1">AI 素養框架與人工智慧代理人</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">採「取得理解 → 深化應用 → 創造轉型」三層級螺旋式動態發展，允許各面向非同步演進，不強求全員達最高層級。</p>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-goldAccent text-sm font-bold">Module 03・第四、五章</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-2">教育型 AI vs. 通用型 AI 對決</h2>
+            <p class="text-[15px] text-stone-500 mt-1">點選下方比較面向，快速掌握兩類工具的關鍵差異：</p>
           </div>
 
-          <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1">
-            <button type="button" id="fw-btn-teacher" onclick="switchFramework('teacher')" class="min-h-[52px] rounded-lg text-xs sm:text-sm font-bold bg-white text-forest shadow-sm transition-all">👩‍🏫 教師 AI 素養</button>
-            <button type="button" id="fw-btn-student" onclick="switchFramework('student')" class="min-h-[52px] rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition-all">🧑‍🎓 學生 AI 素養</button>
-          </div>
-
-          <div id="fw-teacher" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-forest">1. AI 倫理</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：保護個資與辨識風險 → 深化應用：共訂班級公約與人類監督 → 創造轉型：創新倫理思辨教學。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-forest">2. AI 基礎與技術</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：區分鑑別/生成/代理人 → 深化應用：精準提示與產出查核 → 創造轉型：自動化流程與校園治理。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-forest">3. AI 賦能教學</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：評估工具適用性 → 深化應用：整合 AIPACK 與差異化引導 → 創造轉型：客製工具與動態人機協作。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-forest">4. AI 促進教師專業發展</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：覺知角色轉型與自評 → 深化應用：數據反思與社群共備 → 創造轉型：引領負責任 AI 組織文化。</p></div>
-          </div>
-
-          <div id="fw-student" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-gold">1. AI 倫理</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：批判思考與倫理困境 → 深化應用：遵守學術誠信與隱私保護 → 創造轉型：將設計倫理深化為習慣。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-gold">2. AI 基礎與技術</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：理解運作原理與限制 → 深化應用：提示詞優化與多元協作 → 創造轉型：同理心驅動在地專案。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-gold">3. AI 賦能學習</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：辨識 AI 輔助角色與界線 → 深化應用：掌握策略強化領域學習 → 創造轉型：開創自主學習協作計畫。</p></div>
-            <div class="p-4 rounded-xl bg-paper border border-slate-200"><div class="font-bold text-sm text-gold">4. AI 系統設計</div><p class="text-xs text-slate-600 mt-1 leading-relaxed">取得理解：理解系統設計原理與責任 → 深化應用：設計思維開發專案 → 創造轉型：跨領域迭代優化並促進福祉。</p></div>
-          </div>
+          <div id="pk-topic-tabs" class="flex flex-wrap gap-2"></div>
+          <div id="pk-cards-panel" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
-          <div>
-            <h3 class="text-lg font-bold text-ink">🤖 AI 代理人（AI Agent）五大教育場景與監督防線</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">具備目標導向、自主拆解步驟與調用工具能力，是教師的學習設計協作夥伴。</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="font-bold text-xs text-forest">1. 備課代理人</div><p class="text-xs text-slate-600 mt-1">拆解課程流程、差異化活動與評量建議。</p></div>
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="font-bold text-xs text-forest">2. 閱讀提問</div><p class="text-xs text-slate-600 mt-1">不直接給主旨，引導回文本找線索與推論。</p></div>
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="font-bold text-xs text-forest">3. 寫作回饋</div><p class="text-xs text-slate-600 mt-1">檢視連貫性與具體性但不代寫，學生自修。</p></div>
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="font-bold text-xs text-forest">4. 自主學習</div><p class="text-xs text-slate-600 mt-1">拆解探究問題、排週進度與提醒查證反思。</p></div>
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="font-bold text-xs text-forest">5. 學習診斷</div><p class="text-xs text-slate-600 mt-1">去識別化整理常見迷思，提供補救參考。</p></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-xl bg-paper border-l-4 border-forest"><div class="font-bold text-sm text-ink">使用前：說清楚</div><p class="text-xs text-slate-600 mt-1">設定任務邊界、去識別化與停止條件；評估個資與權益風險。</p></div>
-            <div class="p-4 rounded-xl bg-paper border-l-4 border-gold"><div class="font-bold text-sm text-ink">使用中：看過程</div><p class="text-xs text-slate-600 mt-1">監看執行步驟與中間結果，偏離目標或越權時立即介入停止。</p></div>
-            <div class="p-4 rounded-xl bg-paper border-l-4 border-roseWarn"><div class="font-bold text-sm text-ink">使用後：再查證</div><p class="text-xs text-slate-600 mt-1">複核產出並保留紀錄；評量、輔導與學生權益由教師最終決定。</p></div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100">
-            <h4 class="font-bold text-sm text-ink mb-3">🚦 課堂 AI 使用「紅黃綠燈」規範</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200"><span class="inline-block px-2.5 py-0.5 rounded-md bg-roseWarn text-white font-bold mb-1.5">🔴 紅燈｜不使用 AI</span><p class="text-slate-700 leading-relaxed">確認基礎學力與真實表現。嚴禁直接複製、答案外包或洩漏師生隱私。</p></div>
-              <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200"><span class="inline-block px-2.5 py-0.5 rounded-md bg-gold text-white font-bold mb-1.5">🟡 黃燈｜有條件協作</span><p class="text-slate-700 leading-relaxed">協助規劃、草擬或除錯。<strong>須先完成初稿、查證修改，並明確標記 AI 協助之處</strong>。</p></div>
-              <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200"><span class="inline-block px-2.5 py-0.5 rounded-md bg-forest text-white font-bold mb-1.5">🟢 綠燈｜全面創新探究</span><p class="text-slate-700 leading-relaxed">培養提示設計與解決複雜問題。須保留重要提示歷程並揭露人機分工。</p></div>
+        <!-- 互動元素 3B：工具選用五原則互動勾選單 -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-charcoal">✅ 教師選用工具五原則（點擊逐項檢核）</h3>
+              <p class="text-[15px] text-stone-500 mt-0.5">導入任何 AI 工具進課堂前，先自我檢核這 5 件事：</p>
             </div>
+            <span id="checklist-counter" class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emeraldDeep text-sm font-extrabold">已檢核 0 / 5 項</span>
           </div>
+          <div id="principles-checklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 互動元素 3C：AIPACK 課前・課中・課後三段流程卡 -->
+        <div class="bg-emeraldDeep text-white rounded-3xl p-5 sm:p-8 shadow-md space-y-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-amber-300">🧩 AIPACK 課堂三階段實戰流程</h3>
+            <p class="text-[15px] text-emerald-100 mt-1">將 AI 知識、教學法與學科內容深度融合：</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-white/10">
+            <button type="button" id="aipack-btn-0" onclick="setAipackStep(0)" class="min-h-[50px] rounded-xl text-[15px] sm:text-base font-bold transition-all">課前備課</button>
+            <button type="button" id="aipack-btn-1" onclick="setAipackStep(1)" class="min-h-[50px] rounded-xl text-[15px] sm:text-base font-bold transition-all">課中導學</button>
+            <button type="button" id="aipack-btn-2" onclick="setAipackStep(2)" class="min-h-[50px] rounded-xl text-[15px] sm:text-base font-bold transition-all">課後延伸</button>
+          </div>
+          <div id="aipack-panel" class="p-5 rounded-2xl bg-white/10 border border-white/15 text-[16px] sm:text-lg leading-relaxed"></div>
         </div>
       </div>
 
-      <!-- 模組 3：教學實務與平臺選用 -->
-      <div id="module-3" class="module-panel hidden animate-fade space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- ==================== 模組 4：WISE 四字總綱 + 加大版 3D 翻翻卡 + 基本法七原則手風琴 ==================== -->
+      <div id="module-4" class="module-panel hidden animate-fade space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-6">
           <div>
-            <span class="text-xs font-bold text-gold uppercase tracking-wider">Module 03・第四、五章</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mt-1">教育型 AI vs. 通用型 AI 與教學實務</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">優先選用教育部建置或經 A2 認證的教育型 AI（如因材網 e 度、酷英網 CoolE Bot）。</p>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-goldAccent text-sm font-bold">Module 04・第六章</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-2">七大風險識讀口訣與法規倫理</h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
-            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
-              <div class="font-extrabold text-forest text-base">🏫 教育型 AI（如因材網 e 度 / 酷英網）</div>
-              <ul class="space-y-1.5 text-slate-700 list-disc list-inside leading-relaxed">
-                <li><strong>設計目的：</strong>專注支援教學實踐與課綱學習目標。</li>
-                <li><strong>倫理護欄：</strong>具適齡設計、內容安全與學習歷程監控。</li>
-                <li><strong>資料保護：</strong>符合學生個資規範，不商業化利用。</li>
-                <li><strong>教學法整合：</strong>對應課綱節點，採「慢 AI」蘇格拉底提問鷹架。</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-2xl bg-paper border border-slate-200 space-y-2.5">
-              <div class="font-extrabold text-ink text-base">🌐 通用型 AI（ChatGPT / Gemini / Copilot）</div>
-              <ul class="space-y-1.5 text-slate-600 list-disc list-inside leading-relaxed">
-                <li><strong>設計目的：</strong>執行廣泛多元任務，非專為教育場域設計。</li>
-                <li><strong>倫理護欄：</strong>高度自由但缺乏預設教育保護與年齡控管。</li>
-                <li><strong>資料保護：</strong>依各平臺政策，嚴禁輸入可識別學生個資。</li>
-                <li><strong>教學法整合：</strong>易直接產出完整解答，須教師自行設計防線。</li>
-              </ul>
+          <!-- WISE 四字總綱橫幅 -->
+          <div class="p-5 rounded-2xl bg-emeraldDeep text-white space-y-3">
+            <div class="text-sm font-bold text-amber-300 tracking-wide">Human in the Loop（人類在迴圈中）× WISE 教學總綱</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-white/10"><div class="text-lg font-black text-amber-300">W 思量</div><div class="text-sm text-stone-100">Weigh 行動後果</div></div>
+              <div class="p-3 rounded-xl bg-white/10"><div class="text-lg font-black text-amber-300">I 檢視</div><div class="text-sm text-stone-100">Inspect 來源偏見</div></div>
+              <div class="p-3 rounded-xl bg-white/10"><div class="text-lg font-black text-amber-300">S 守護</div><div class="text-sm text-stone-100">Safeguard 隱私安全</div></div>
+              <div class="p-3 rounded-xl bg-white/10"><div class="text-lg font-black text-amber-300">E 以人</div><div class="text-sm text-stone-100">Empathize 同理關係</div></div>
             </div>
           </div>
 
-          <div>
-            <h3 class="font-bold text-sm text-ink mb-2.5">✅ 教師選用工具五原則</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">1. 年齡適切</strong>確認註冊年齡與身心發展</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">2. 學習目標</strong>對準教學目標不盲目跟風</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">3. 資料安全</strong>檢視隱私且絕不輸個資</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">4. 課程相容</strong>自然融入課前中後流程</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest block mb-0.5">5. 保留人的判斷</strong>守護教師專業與學生思考</div>
-            </div>
+          <div class="space-y-3">
+            <p class="text-[16px] font-bold text-emeraldDeep">👇 點擊下方任一張風險卡，3D 翻面查看對應教學口訣：</p>
+            <div id="risk-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl bg-forest text-white space-y-3">
-            <h3 class="font-bold text-sm text-goldBright">🧩 AIPACK 課前・課中・課後教學流程</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div class="p-3.5 rounded-xl bg-white/10 border border-white/10"><strong class="text-goldBright block mb-1">課前備課</strong>AI 輔助設計分層素材、預習提問與迷思診斷。</div>
-              <div class="p-3.5 rounded-xl bg-white/10 border border-white/10"><strong class="text-goldBright block mb-1">課中互動</strong>AI 擔任提問者與回饋夥伴，不取代小組討論與實作。</div>
-              <div class="p-3.5 rounded-xl bg-white/10 border border-white/10"><strong class="text-goldBright block mb-1">課後評量</strong>依平臺數據安排補救與延伸，不以 AI 作為唯一成績依據。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 模組 4：七大風險與法規倫理 -->
-      <div id="module-4" class="module-panel hidden animate-fade space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
-          <div>
-            <span class="text-xs font-bold text-gold uppercase tracking-wider">Module 04・第六章</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mt-1">七大風險識讀口訣與法規倫理</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              以 <strong>Human in the Loop（人類在迴圈中）</strong>與 <strong>WISE 原則</strong>（Weigh 思量、Inspect 檢視、Safeguard 守護、Empathize 以人為中心）為核心。<strong>點擊下方任一風險卡片即可 3D 翻面查看教學口訣：</strong>
-            </p>
-          </div>
-
-          <!-- 7 張 3D 翻翻卡 -->
-          <div id="risk-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-
-          <!-- 人工智慧基本法七原則 -->
-          <div class="pt-3 border-t border-slate-100">
-            <button type="button" onclick="toggleLawAccordion()" class="w-full min-h-[52px] flex items-center justify-between p-4 rounded-xl bg-paper hover:bg-slate-100 border border-slate-200 transition-colors text-left">
+          <!-- 《人工智慧基本法》七原則手風琴 -->
+          <div class="pt-3 border-t border-stone-200">
+            <button type="button" onclick="toggleLawAccordion()" class="w-full min-h-[58px] flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-paper hover:bg-stone-100 border border-stone-200 transition-colors text-left">
               <div>
-                <div class="font-bold text-sm text-ink">⚖️ 《人工智慧基本法》教師負責任使用 AI 七原則</div>
-                <div class="text-xs text-slate-500 mt-0.5">點擊展開／收合 2026 年公布之法規核心檢核點</div>
+                <div class="font-bold text-lg text-charcoal">⚖️ 《人工智慧基本法》教師負責任使用七原則</div>
+                <div class="text-sm text-stone-500 mt-0.5">點擊展開／收合 2026 年公布之法規核心檢核點</div>
               </div>
-              <svg id="law-chevron" class="w-5 h-5 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg id="law-chevron" class="w-6 h-6 text-stone-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div id="law-content" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">1. 永續發展與福祉：</strong>對準學習目標、避免過度生成、降低數位落差。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">2. 人類自主：</strong>保留教師專業判斷、學生思考歷程與人類確認時刻。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">3. 隱私保護與資料治理：</strong>資料最小化，學生個資全面去識別化。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">4. 資安與安全：</strong>選用合規工具、內容適齡適切、建立異常處理。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">5. 透明與可解釋：</strong>清楚標示 AI 協助範圍，學生能說明修改歷程。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200"><strong class="text-forest">6. 公平與不歧視：</strong>檢視刻板印象、補充多元觀點、照顧特殊需求。</div>
-              <div class="p-3.5 rounded-xl bg-paper border border-slate-200 sm:col-span-2"><strong class="text-forest">7. 問責：</strong>AI 錯誤不能當藉口，人仍須檢查產出、規範責任並保留追蹤紀錄。</div>
+            <div id="law-content" class="hidden mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[15px] sm:text-base">
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">1. 永續發展與福祉</strong>對準學習目標、避免過度生成、降低數位落差。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">2. 人類自主</strong>保留教師專業判斷、學生思考歷程與人類確認時刻。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">3. 隱私保護與資料治理</strong>資料最小化，學生個資全面去識別化。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">4. 資安與安全</strong>選用合規工具、內容適齡適切、建立異常處理。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">5. 透明與可解釋</strong>清楚標示 AI 協助範圍，學生能說明修改歷程。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200"><strong class="text-emeraldDeep block mb-0.5">6. 公平與不歧視</strong>檢視刻板印象、補充多元觀點、照顧特殊需求。</div>
+              <div class="p-4 rounded-xl bg-paper border border-stone-200 sm:col-span-2"><strong class="text-emeraldDeep block mb-0.5">7. 問責</strong>AI 錯誤不能當藉口，人仍須檢查產出、規範責任並保留追蹤紀錄。</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 模組 5：專業定位與行動起點 -->
-      <div id="module-5" class="module-panel hidden animate-fade space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- ==================== 模組 5：三層級互動成長階梯 + 進入測驗號召卡 ==================== -->
+      <div id="module-5" class="module-panel hidden animate-fade space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-6">
           <div>
-            <span class="text-xs font-bold text-gold uppercase tracking-wider">Module 05・第七章</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mt-1">教師專業定位與行動起點</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">AI 時代的教育改革，真正決定改變能否發生的，始終是教師。您可以依自身節奏循序成長：</p>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-goldAccent text-sm font-bold">Module 05・第七章</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-2">教師專業定位與成長階梯</h2>
+            <p class="text-[16px] sm:text-lg text-stone-600 mt-1.5">點擊下方各階梯，檢視不同階段的具體專業成長行動：</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div class="p-5 rounded-2xl bg-paper border border-slate-200"><span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold mb-2">層級 1</span><h3 class="font-bold text-base text-ink">取得理解</h3><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">參與基礎研習（A3/B3/B5），體驗 AI 備課與學習單初稿，完成素養自評並理解角色轉型。</p></div>
-            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200"><span class="inline-block px-2.5 py-0.5 rounded-full bg-forest/15 text-forest text-[11px] font-bold mb-2">層級 2</span><h3 class="font-bold text-base text-forest">深化應用</h3><p class="text-xs text-slate-700 mt-1.5 leading-relaxed">參與社群共備、運用平臺數據分析學習斷點、善用 AI 模擬教學或親師對話情境。</p></div>
-            <div class="p-5 rounded-2xl bg-forest text-white"><span class="inline-block px-2.5 py-0.5 rounded-full bg-goldBright/20 text-goldBright text-[11px] font-bold mb-2">層級 3</span><h3 class="font-bold text-base">創造轉型</h3><p class="text-xs text-slate-200 mt-1.5 leading-relaxed">與 AI 共創跨領域課程、客製學習設計師流程、參與校本規範制定，引領負責任 AI 文化。</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" id="step-btn-0" onclick="setGrowthStep(0)" class="min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all">
+              <div class="text-xs font-bold opacity-75">STEP 01</div>
+              <div class="text-lg font-extrabold">取得理解</div>
+            </button>
+            <button type="button" id="step-btn-1" onclick="setGrowthStep(1)" class="min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all">
+              <div class="text-xs font-bold opacity-75">STEP 02</div>
+              <div class="text-lg font-extrabold">深化應用</div>
+            </button>
+            <button type="button" id="step-btn-2" onclick="setGrowthStep(2)" class="min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all">
+              <div class="text-xs font-bold opacity-75">STEP 03</div>
+              <div class="text-lg font-extrabold">創造轉型</div>
+            </button>
           </div>
 
-          <div class="pt-2">
-            <button type="button" onclick="switchTab('quiz')" class="w-full min-h-[54px] px-6 py-3.5 rounded-2xl bg-forest hover:bg-forestLight text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
-              <span>🎓 前往 5 分鐘自評測驗</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
+          <div id="growth-step-panel" class="p-5 sm:p-6 rounded-2xl bg-paper border border-stone-200 text-[16px] sm:text-lg leading-relaxed"></div>
+
+          <!-- 暖金號召卡 -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-emeraldDeep to-emeraldMid text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-md">
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-amber-300">準備好檢視您的掌握度了嗎？</div>
+              <div class="text-xl font-extrabold">5 分鐘核心自評測驗・完賽即領專屬證書</div>
+            </div>
+            <button type="button" onclick="switchTab('quiz')" class="min-h-[54px] px-6 rounded-xl bg-warmGold hover:bg-goldAccent text-emeraldDeep font-extrabold text-base shadow-md shrink-0 transition-all">
+              立即進行測驗 →
             </button>
           </div>
         </div>
@@ -478,54 +538,54 @@
 
       <!-- 底部單手友善「上一單元 / 下一單元」大按鈕 -->
       <div class="grid grid-cols-2 gap-3 pt-1">
-        <button type="button" id="btn-prev-mod" onclick="changeModule(-1)" class="min-h-[52px] px-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all">← 上一單元</button>
-        <button type="button" id="btn-next-mod" onclick="changeModule(1)" class="min-h-[52px] px-4 rounded-2xl bg-forest hover:bg-forestLight text-white text-sm font-bold transition-all">下一單元 →</button>
+        <button type="button" id="btn-prev-mod" onclick="changeModule(-1)" class="min-h-[54px] px-4 rounded-2xl border-2 border-stone-300 bg-white hover:bg-stone-50 text-base font-bold text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all">← 上一單元</button>
+        <button type="button" id="btn-next-mod" onclick="changeModule(1)" class="min-h-[54px] px-4 rounded-2xl bg-emeraldDeep hover:bg-emeraldMid text-white text-base font-bold transition-all">下一單元 →</button>
       </div>
     </section>
 
     <!-- ========================================================== -->
-    <!-- 分頁二：5 分鐘自評測驗（直接匿名作答 → 結果頁才填證書資料）    -->
+    <!-- 分頁二：5 分鐘自評測驗（零前導表單・匿名直答・最後證書才寫）    -->
     <!-- ========================================================== -->
-    <section id="tab-quiz" class="hidden animate-fade space-y-5">
+    <section id="tab-quiz" class="hidden animate-fade space-y-6">
 
       <!-- 作答表單視圖 -->
       <div id="quiz-form-view" class="space-y-5">
-        <!-- 頂部即時進度與計時器（Sticky 固定於導覽列下方） -->
-        <div class="sticky top-[106px] sm:top-[70px] z-30 bg-white/95 backdrop-blur rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <!-- Sticky 進度與計時列 -->
+        <div class="sticky top-[118px] sm:top-[116px] z-30 bg-white/95 backdrop-blur rounded-2xl border border-stone-200 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-forest"></span>
-            <span id="quiz-live-progress" class="text-xs sm:text-sm font-extrabold text-forest">作答進度：已完成 0 / 14 題（10 題情境測驗 + 4 項素養自評）</span>
+            <span class="inline-block w-3 h-3 rounded-full bg-emeraldDeep"></span>
+            <span id="quiz-live-progress" class="text-sm sm:text-base font-extrabold text-emeraldDeep">進度：已完成 0 / 14 題</span>
           </div>
-          <span id="quiz-timer-badge" class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">作答計時：00:00</span>
+          <span id="quiz-timer-badge" class="text-sm font-mono font-bold text-stone-600 bg-stone-100 px-3 py-1 rounded-lg">計時 00:00</span>
         </div>
 
-        <!-- 匿名作答說明卡 -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-2">
-          <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-forest text-xs font-bold">免填個資・立即開始</span>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest">核心概念情境測驗與教師素養自評</h2>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            本測驗採<strong>匿名紀錄</strong>，請直接點選下方選項作答。完成後將立即呈現您的掌握度分析與逐題解析，並可於結果頁自由輸入校名與姓名，印製您的專屬通過證書。
+        <!-- 簡潔開場說明（不填任何個資） -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emeraldDeep text-sm font-bold">免填個資・直接開始</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">核心概念情境測驗與素養自評</h2>
+          <p class="text-[16px] sm:text-lg text-stone-600">
+            全程匿名紀錄作答數據。完成 10 題情境單選與 4 項素養自我定位後，即可查看逐題解析，並於結果頁自由填入姓名與校名，套印下載專屬證書。
           </p>
         </div>
 
         <!-- 第一部分：10 題情境單選 -->
-        <div class="space-y-3.5">
-          <h3 class="text-base sm:text-lg font-extrabold text-ink px-1">第一部分：核心概念情境單選（10 題）</h3>
+        <div class="space-y-4">
+          <h3 class="text-xl font-extrabold text-charcoal px-1">第一部分：核心概念情境單選（10 題）</h3>
           <div id="quiz-questions-list" class="space-y-4"></div>
         </div>
 
-        <!-- 第二部分：4 項教師 AI 素養自我定位 -->
-        <div class="space-y-3.5 pt-2">
+        <!-- 第二部分：4 項教師 AI 素養自評 -->
+        <div class="space-y-4 pt-2">
           <div class="px-1">
-            <h3 class="text-base sm:text-lg font-extrabold text-ink">第二部分：教師 AI 素養自我定位（第七章・4 項）</h3>
-            <p class="text-xs text-slate-500 mt-0.5">無標準答案，請點選最貼近您目前教學現況的發展層級。</p>
+            <h3 class="text-xl font-extrabold text-charcoal">第二部分：教師 AI 素養自我定位（第七章・4 項）</h3>
+            <p class="text-[15px] text-stone-500 mt-1">無標準答案，請點選最貼近您目前教學現況的發展層級。</p>
           </div>
           <div id="self-eval-list" class="space-y-4"></div>
         </div>
 
         <!-- 送出按鈕 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-sm">
-          <button type="button" onclick="submitQuiz()" class="w-full sm:w-auto min-h-[54px] px-10 rounded-2xl bg-forest hover:bg-forestLight text-white font-bold text-base shadow-md transition-all">
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 text-center shadow-sm">
+          <button type="button" onclick="submitQuiz()" class="w-full sm:w-auto min-h-[58px] px-10 rounded-2xl bg-emeraldDeep hover:bg-emeraldMid text-white font-extrabold text-lg shadow-md transition-all">
             送出測驗並查看成績單
           </button>
         </div>
@@ -533,91 +593,80 @@
 
       <!-- ==================== 測驗結果與專屬證書視圖 ==================== -->
       <div id="quiz-result-view" class="hidden animate-fade space-y-6">
-
-        <!-- 雲端同步狀態提示列 -->
-        <div id="sync-status-banner" class="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 text-xs sm:text-sm font-bold text-forest">
+        <!-- 雲端同步狀態列 -->
+        <div id="sync-status-banner" class="px-4 py-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 text-sm sm:text-base font-bold text-emeraldDeep">
           <span id="sync-status-text">⏳ 正在將匿名作答結果同步至雲端試算表...</span>
         </div>
 
         <!-- 成績與稱號摘要卡 -->
-        <div class="bg-gradient-to-br from-forest via-forestLight to-forest text-white rounded-3xl p-6 sm:p-8 shadow-lg ring-1 ring-gold/40 space-y-4">
+        <div class="bg-gradient-to-br from-emeraldDeep via-emeraldMid to-emeraldDeep text-white rounded-3xl p-6 sm:p-8 shadow-lg ring-1 ring-warmGold/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1.5">
-              <div id="res-pass-pill" class="inline-flex items-center px-3 py-1 rounded-full bg-goldBright/20 border border-goldBright/50 text-goldBright text-xs font-bold">✅ 認證通過</div>
+              <div id="res-pass-pill" class="inline-flex items-center px-3.5 py-1 rounded-full bg-warmGold/25 border border-warmGold/60 text-amber-200 text-sm font-bold">✅ 通過認證</div>
               <h2 id="res-title-text" class="font-serif text-2xl sm:text-3xl font-bold text-white">🏆 AI 教育領航設計師</h2>
-              <p id="res-status-text" class="text-xs sm:text-sm text-emerald-100">特優通過｜創造轉型級</p>
+              <p id="res-status-text" class="text-base text-emerald-100">特優通過｜創造轉型級</p>
             </div>
             <div class="bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-center shrink-0">
-              <div class="text-xs text-emerald-100">測驗總分</div>
-              <div class="text-4xl sm:text-5xl font-extrabold text-goldBright leading-none mt-1"><span id="res-score-num">0</span><span class="text-sm font-normal text-white ml-1">分</span></div>
+              <div class="text-sm text-emerald-100">測驗總分</div>
+              <div class="text-4xl sm:text-5xl font-black text-amber-300 leading-none mt-1"><span id="res-score-num">0</span><span class="text-base font-normal text-white ml-1">分</span></div>
             </div>
           </div>
-          <p id="res-comment-text" class="text-xs sm:text-sm text-slate-100 bg-black/15 rounded-xl p-3.5 leading-relaxed"></p>
+          <p id="res-comment-text" class="text-[16px] text-stone-100 bg-black/15 rounded-xl p-4 leading-relaxed"></p>
         </div>
 
-        <!-- 專屬證書客製區（最後證書才寫：校名、姓名、任教科別） -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+        <!-- 專屬證書客製區（最後證書才寫：學校名稱、教師姓名、任教科別） -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-8 shadow-sm space-y-5">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xl">🏅</span>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-forest">專屬成績單與通過證書客製區</h3>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              填寫後立即套印於下方專屬證書（測驗數據已採匿名紀錄，本欄僅供產出個人證書）。
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">🏅 專屬成績單與通過證書客製區</h3>
+            <p class="text-[15px] sm:text-base text-stone-600">
+              填寫下方欄位即可即時套印於專屬證書（測驗數據已採匿名紀錄，本欄僅供本地產出個人證書）。
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label for="cert-input-school" class="block text-xs font-bold text-slate-700 mb-1.5">校名（選填）</label>
-              <input id="cert-input-school" type="text" placeholder="例：三民家商" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest bg-paper" />
+              <label for="cert-input-school" class="block text-sm font-bold text-stone-700 mb-1.5">學校名稱（選填）</label>
+              <input id="cert-input-school" type="text" placeholder="例：三民家商" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-4 rounded-xl border-2 border-stone-200 text-base focus:outline-none focus:border-emeraldDeep bg-paper" />
             </div>
             <div>
-              <label for="cert-input-name" class="block text-xs font-bold text-slate-700 mb-1.5">姓名（選填）</label>
-              <input id="cert-input-name" type="text" placeholder="例：王小明" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest bg-paper" />
+              <label for="cert-input-name" class="block text-sm font-bold text-stone-700 mb-1.5">教師姓名（選填）</label>
+              <input id="cert-input-name" type="text" placeholder="例：王小明" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-4 rounded-xl border-2 border-stone-200 text-base focus:outline-none focus:border-emeraldDeep bg-paper" />
             </div>
             <div>
-              <label for="cert-input-subject" class="block text-xs font-bold text-slate-700 mb-1.5">任教科別（選填）</label>
-              <input id="cert-input-subject" type="text" placeholder="例：國文、資訊" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest bg-paper" />
+              <label for="cert-input-subject" class="block text-sm font-bold text-stone-700 mb-1.5">任教科別（選填）</label>
+              <input id="cert-input-subject" type="text" placeholder="例：國文、資訊" oninput="drawCertificateCanvas()" class="w-full min-h-[52px] px-4 rounded-xl border-2 border-stone-200 text-base focus:outline-none focus:border-emeraldDeep bg-paper" />
             </div>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="button" onclick="drawCertificateCanvas(); showToast('已將最新資料套印至證書！')" class="min-h-[48px] px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-forest text-xs sm:text-sm font-bold transition-all">
-              ✨ 套用至證書
-            </button>
           </div>
 
           <!-- 即時高解析度 Canvas 證書預覽 -->
-          <div class="flex justify-center bg-paper p-3 sm:p-5 rounded-2xl border border-slate-200">
-            <canvas id="cert-canvas" width="1080" height="1520" class="w-full max-w-[440px] h-auto rounded-xl shadow-lg border border-slate-200"></canvas>
+          <div class="flex justify-center bg-paper p-3 sm:p-5 rounded-2xl border border-stone-200">
+            <canvas id="cert-canvas" width="1080" height="1520" class="w-full max-w-[440px] h-auto rounded-xl shadow-lg border border-stone-200"></canvas>
           </div>
 
-          <!-- 下載與手機長按存圖按鈕 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" onclick="downloadCertPNG()" class="min-h-[52px] px-5 rounded-2xl bg-forest hover:bg-forestLight text-white text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2">
+            <button type="button" onclick="downloadCertPNG()" class="min-h-[54px] px-5 rounded-2xl bg-emeraldDeep hover:bg-emeraldMid text-white text-base font-bold shadow-sm transition-all flex items-center justify-center gap-2">
               <span>📥 下載證書圖檔 (PNG)</span>
             </button>
-            <button type="button" onclick="openMobileImgModal()" class="min-h-[52px] px-5 rounded-2xl bg-gold hover:bg-amber-700 text-forest text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
+            <button type="button" onclick="openMobileImgModal()" class="min-h-[54px] px-5 rounded-2xl bg-warmGold hover:bg-goldAccent text-emeraldDeep text-base font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
               <span>📱 產生圖片（手機長按儲存）</span>
             </button>
           </div>
         </div>
 
         <!-- 五大向度掌握度長條圖 -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-3">
-          <h3 class="font-bold text-base text-ink">📊 五大核心向度掌握度</h3>
-          <div class="relative h-60 w-full"><canvas id="chart-personal-dims"></canvas></div>
+        <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-3">
+          <h3 class="font-bold text-xl text-charcoal">📊 五大核心向度掌握度</h3>
+          <div class="relative h-64 w-full"><canvas id="chart-personal-dims"></canvas></div>
         </div>
 
         <!-- 逐題詳解 -->
-        <div class="space-y-3">
-          <h3 class="text-base sm:text-lg font-extrabold text-ink px-1">📖 逐題詳解與指引出處</h3>
-          <div id="res-explanations" class="space-y-3"></div>
+        <div class="space-y-3.5">
+          <h3 class="text-xl font-extrabold text-charcoal px-1">📖 逐題詳解與指引出處</h3>
+          <div id="res-explanations" class="space-y-3.5"></div>
         </div>
 
         <div class="text-center pt-2">
-          <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto min-h-[52px] px-8 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold transition-all">
+          <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto min-h-[54px] px-8 rounded-2xl border-2 border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-base font-bold transition-all">
             🔄 重新挑戰測驗
           </button>
         </div>
@@ -629,123 +678,122 @@
     <!-- ========================================================== -->
     <section id="tab-admin" class="hidden animate-fade space-y-5">
       <!-- 密碼登入畫面 -->
-      <div id="admin-login-view" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm text-center space-y-5 mt-4">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-forest flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div id="admin-login-view" class="max-w-md mx-auto bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm text-center space-y-5 mt-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emeraldDeep flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
         <div>
-          <h2 class="text-xl font-extrabold text-ink">管理者後台驗證</h2>
-          <p class="text-xs text-slate-500 mt-1">請輸入管理密碼以檢視全體答題圖表與試算表設定。</p>
+          <h2 class="text-2xl font-extrabold text-charcoal">管理者後台驗證</h2>
+          <p class="text-[15px] text-stone-500 mt-1">請輸入管理密碼以檢視全體答題圖表與試算表設定。</p>
         </div>
         <div class="space-y-3">
-          <input id="admin-pwd-input" type="password" inputmode="numeric" placeholder="請輸入管理密碼" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full min-h-[52px] px-4 rounded-xl border border-slate-300 text-center text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-forest" />
-          <p id="admin-pwd-error" class="hidden text-xs font-semibold text-roseWarn">密碼錯誤，請重新輸入。</p>
-          <button type="button" onclick="verifyAdminPassword()" class="w-full min-h-[52px] rounded-xl bg-forest hover:bg-forestLight text-white font-bold text-sm shadow-sm transition-all">解鎖後台</button>
+          <input id="admin-pwd-input" type="password" inputmode="numeric" placeholder="請輸入管理密碼" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full min-h-[54px] px-4 rounded-xl border-2 border-stone-300 text-center text-lg tracking-widest focus:outline-none focus:border-emeraldDeep" />
+          <p id="admin-pwd-error" class="hidden text-sm font-bold text-crimson">密碼錯誤，請重新輸入。</p>
+          <button type="button" onclick="verifyAdminPassword()" class="w-full min-h-[54px] rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold text-base shadow-sm transition-all">解鎖後台</button>
         </div>
       </div>
 
       <!-- 登入後之完整後台內容 -->
       <div id="admin-dashboard-view" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span id="stats-mode-dot" class="w-2.5 h-2.5 rounded-full bg-gold"></span>
-              <span id="stats-mode-label" class="text-xs font-bold text-slate-700">雲端試算表同步中...</span>
+              <span id="stats-mode-dot" class="w-3 h-3 rounded-full bg-warmGold"></span>
+              <span id="stats-mode-label" class="text-sm font-bold text-stone-700">雲端試算表同步中...</span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="refreshAdminData()" class="min-h-[44px] px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-forest text-xs font-bold transition-all">🔄 同步數據</button>
-              <button type="button" onclick="logoutAdmin()" class="min-h-[44px] px-3.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-600 text-xs font-bold transition-all">🔒 鎖定登出</button>
+              <button type="button" onclick="refreshAdminData()" class="min-h-[46px] px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emeraldDeep text-sm font-bold transition-all">🔄 同步數據</button>
+              <button type="button" onclick="logoutAdmin()" class="min-h-[46px] px-4 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-600 text-sm font-bold transition-all">🔒 鎖定登出</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100">
-            <button type="button" id="subnav-charts" onclick="switchAdminSubTab('charts')" class="min-h-[52px] px-2 rounded-lg text-xs sm:text-sm font-bold transition-all">📊 圖表分析</button>
-            <button type="button" id="subnav-records" onclick="switchAdminSubTab('records')" class="min-h-[52px] px-2 rounded-lg text-xs sm:text-sm font-bold transition-all">📋 填答明細</button>
-            <button type="button" id="subnav-gas" onclick="switchAdminSubTab('gas')" class="min-h-[52px] px-2 rounded-lg text-xs sm:text-sm font-bold transition-all">⚙️ 試算表串接</button>
+          <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-stone-100">
+            <button type="button" id="subnav-charts" onclick="switchAdminSubTab('charts')" class="min-h-[50px] px-2 rounded-lg text-sm sm:text-base font-bold transition-all">📊 圖表分析</button>
+            <button type="button" id="subnav-records" onclick="switchAdminSubTab('records')" class="min-h-[50px] px-2 rounded-lg text-sm sm:text-base font-bold transition-all">📋 填答明細</button>
+            <button type="button" id="subnav-gas" onclick="switchAdminSubTab('gas')" class="min-h-[50px] px-2 rounded-lg text-sm sm:text-base font-bold transition-all">⚙️ 試算表串接</button>
           </div>
         </div>
 
         <!-- 子分頁 A：圖表分析 -->
         <div id="admin-sub-charts" class="space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <div class="text-xs text-slate-500">總填答人次</div>
-              <div id="kpi-count" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">0</div>
-              <div class="text-[11px] text-forest mt-0.5">位教師參與</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+              <div class="text-sm text-stone-500">總填答人次</div>
+              <div id="kpi-count" class="text-3xl font-extrabold text-charcoal mt-1">0</div>
+              <div class="text-xs text-emeraldDeep font-semibold mt-0.5">位教師參與</div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <div class="text-xs text-slate-500">全體平均分數</div>
-              <div id="kpi-avg" class="text-2xl sm:text-3xl font-extrabold text-forest mt-1">0</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">滿分 100 分</div>
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+              <div class="text-sm text-stone-500">全體平均分數</div>
+              <div id="kpi-avg" class="text-3xl font-extrabold text-emeraldDeep mt-1">0</div>
+              <div class="text-xs text-stone-400 mt-0.5">滿分 100 分</div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <div class="text-xs text-slate-500">認證通過率 (≥60分)</div>
-              <div id="kpi-passrate" class="text-2xl sm:text-3xl font-extrabold text-gold mt-1">0%</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">達標比例</div>
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+              <div class="text-sm text-stone-500">認證通過率</div>
+              <div id="kpi-passrate" class="text-3xl font-extrabold text-warmGold mt-1">0%</div>
+              <div class="text-xs text-stone-400 mt-0.5">達 60 分比例</div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <div class="text-xs text-slate-500">最需加強題目</div>
-              <div id="kpi-hardest" class="text-xl sm:text-2xl font-extrabold text-roseWarn mt-1">--</div>
-              <div id="kpi-hardest-sub" class="text-[11px] text-slate-400 mt-0.5 truncate">答對率最低題</div>
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+              <div class="text-sm text-stone-500">最需加強題目</div>
+              <div id="kpi-hardest" class="text-2xl font-extrabold text-crimson mt-1">--</div>
+              <div id="kpi-hardest-sub" class="text-xs text-stone-500 mt-0.5 truncate">答對率最低題</div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h3 class="font-bold text-base text-ink">圖表 1：Q1–Q10 各題答對率</h3>
-                  <p class="text-xs text-slate-500">低於 60% 自動標紅預警。</p>
+                  <h3 class="font-bold text-lg text-charcoal">圖表 1：Q1–Q10 各題答對率</h3>
+                  <p class="text-sm text-stone-500">低於 60% 自動標紅預警。</p>
                 </div>
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-forest"></span> ≥60%</span>
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-roseWarn"></span> &lt;60%</span>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emeraldDeep"></span> ≥60%</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-crimson"></span> &lt;60%</span>
                 </div>
               </div>
               <div class="relative h-64 w-full"><canvas id="chart-accuracy"></canvas></div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-              <h3 class="font-bold text-base text-ink">圖表 2：教師獲得稱號分布</h3>
-              <p class="text-xs text-slate-500 mb-3">各認證等級與稱號人數統計。</p>
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal">圖表 2：教師獲得稱號分布</h3>
+              <p class="text-sm text-stone-500 mb-3">各認證等級與稱號人數統計。</p>
               <div class="relative h-64 w-full"><canvas id="chart-titles"></canvas></div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-              <h3 class="font-bold text-base text-ink">圖表 3：五大向度平均掌握度</h3>
-              <p class="text-xs text-slate-500 mb-3">全體教師在指引五大向度的強弱分布。</p>
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal">圖表 3：五大向度平均掌握度</h3>
+              <p class="text-sm text-stone-500 mb-3">全體教師在指引五大向度的強弱分布。</p>
               <div class="relative h-64 w-full"><canvas id="chart-radar"></canvas></div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-              <h3 class="font-bold text-base text-ink">圖表 4：教師 AI 素養自評落點</h3>
-              <p class="text-xs text-slate-500 mb-3">第七章四大面向三層級比例統計。</p>
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal">圖表 4：教師 AI 素養自評落點</h3>
+              <p class="text-sm text-stone-500 mb-3">第七章四大面向三層級比例統計。</p>
               <div class="relative h-64 w-full"><canvas id="chart-self"></canvas></div>
             </div>
           </div>
 
-          <!-- 逐題迷思選項分布 -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
             <div>
-              <h3 class="font-bold text-base sm:text-lg text-ink">🔍 逐題迷思選項分布（A/B/C/D）</h3>
-              <p class="text-xs text-slate-500">一眼看出哪個誘答選項最容易造成老師誤判。</p>
+              <h3 class="font-bold text-lg text-charcoal">🔍 逐題迷思選項分布（A/B/C/D）</h3>
+              <p class="text-sm text-stone-500">一眼看出哪個誘答選項最容易造成老師誤判。</p>
             </div>
-            <div id="misconception-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            <div id="misconception-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
         </div>
 
-        <!-- 子分頁 B：填答明細（無教育階段欄） -->
+        <!-- 子分頁 B：填答明細 -->
         <div id="admin-sub-records" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-            <h3 class="font-bold text-base sm:text-lg text-ink">📋 最新填答紀錄明細</h3>
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-charcoal">📋 最新填答紀錄明細</h3>
             <div id="records-mobile-list" class="md:hidden space-y-3"></div>
-            <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="hidden md:block overflow-x-auto rounded-xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr class="bg-slate-100 text-slate-600">
+                  <tr class="bg-stone-100 text-stone-600">
                     <th class="p-3 font-bold">時間</th>
                     <th class="p-3 font-bold">姓名 / 校名 / 科別</th>
                     <th class="p-3 font-bold text-center">總分</th>
@@ -753,7 +801,7 @@
                     <th class="p-3 font-bold text-center">耗時</th>
                   </tr>
                 </thead>
-                <tbody id="records-desktop-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                <tbody id="records-desktop-tbody" class="divide-y divide-stone-100 bg-white"></tbody>
               </table>
             </div>
           </div>
@@ -761,21 +809,21 @@
 
         <!-- 子分頁 C：試算表串接設定 -->
         <div id="admin-sub-gas" class="hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-base sm:text-lg text-ink">⚙️ Google 試算表串接設定</h3>
-              <a id="open-sheet-link" href="https://docs.google.com/spreadsheets/d/1VsyA8in8-riZunrLh9haJ7Iugewz0CjDEXn_YWLFNv4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-forest text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+              <h3 class="font-bold text-lg text-charcoal">⚙️ Google 試算表串接設定</h3>
+              <a id="open-sheet-link" href="https://docs.google.com/spreadsheets/d/1VsyA8in8-riZunrLh9haJ7Iugewz0CjDEXn_YWLFNv4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="min-h-[46px] px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emeraldDeep text-sm font-bold inline-flex items-center gap-1.5 transition-all">
                 <span>📊 開啟後端 Google 試算表 ↗</span>
               </a>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              系統已預設綁定您的 Google Apps Script 網頁應用程式網址（<code class="bg-slate-100 px-1 rounded">/exec</code>），所有教師作答結果將自動回傳至雲端試算表。
+            <p class="text-[15px] text-stone-600 leading-relaxed">
+              系統已預設綁定您的 Google Apps Script 網頁應用程式網址（<code class="bg-stone-100 px-1.5 py-0.5 rounded">/exec</code>），所有教師作答結果將自動回傳至雲端試算表。
             </p>
-            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/....../exec" class="w-full min-h-[52px] px-3.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest" />
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/....../exec" class="w-full min-h-[52px] px-4 rounded-xl border-2 border-stone-300 text-sm sm:text-base focus:outline-none focus:border-emeraldDeep" />
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" onclick="saveGasUrl()" class="min-h-[52px] px-4 rounded-xl bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-bold transition-all">💾 儲存設定</button>
-              <button type="button" onclick="testGasConnection()" class="min-h-[52px] px-4 rounded-xl bg-gold hover:bg-amber-700 text-forest text-xs sm:text-sm font-extrabold transition-all">🔌 測試連線</button>
-              <button type="button" onclick="refreshAdminData()" class="min-h-[52px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-all">🔄 重新抓取雲端資料</button>
+              <button type="button" onclick="saveGasUrl()" class="min-h-[52px] px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm sm:text-base font-bold transition-all">💾 儲存設定</button>
+              <button type="button" onclick="testGasConnection()" class="min-h-[52px] px-4 rounded-xl bg-warmGold hover:bg-goldAccent text-emeraldDeep text-sm sm:text-base font-extrabold transition-all">🔌 測試連線</button>
+              <button type="button" onclick="refreshAdminData()" class="min-h-[52px] px-4 rounded-xl border-2 border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-sm sm:text-base font-bold transition-all">🔄 重新抓取資料</button>
             </div>
           </div>
         </div>
@@ -784,37 +832,38 @@
   </main>
 
   <!-- ==================== 頁尾 ==================== -->
-  <footer class="mt-auto border-t border-slate-200 bg-white py-5 px-4 text-center">
-    <p class="text-sm font-bold text-forest">三民家商黃一軒設計</p>
-    <p class="text-[11px] text-slate-500 mt-0.5">內容依據：教育部《115年中小學教師數位與AI教學指引》（2026年9月）</p>
+  <footer class="mt-auto border-t border-stone-200 bg-white py-6 px-4 text-center">
+    <p class="text-base font-bold text-emeraldDeep">三民家商黃一軒設計</p>
+    <p class="text-sm text-stone-500 mt-1">內容依據：教育部《115年中小學教師數位與AI教學指引》（2026年9月）</p>
   </footer>
 
   <!-- ==================== 手機長按儲存證書圖片彈窗 ==================== -->
   <div id="mobile-img-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs sm:text-sm font-bold text-forest">📌 請長按下方證書圖片，即可儲存至相簿</span>
-        <button type="button" onclick="closeMobileImgModal()" class="min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+        <span class="text-sm sm:text-base font-bold text-emeraldDeep">📌 請長按下方證書圖片，即可儲存至相簿</span>
+        <button type="button" onclick="closeMobileImgModal()" class="min-h-[42px] min-w-[42px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base">✕</button>
       </div>
-      <img id="mobile-cert-img" alt="專屬成績單暨通過證書" class="w-full h-auto rounded-xl border border-slate-200 shadow-md" />
-      <button type="button" onclick="closeMobileImgModal()" class="w-full min-h-[48px] rounded-xl bg-forest text-white text-sm font-bold">關閉預覽</button>
+      <img id="mobile-cert-img" alt="專屬成績單暨通過證書" class="w-full h-auto rounded-xl border border-stone-200 shadow-md" />
+      <button type="button" onclick="closeMobileImgModal()" class="w-full min-h-[50px] rounded-xl bg-emeraldDeep text-white text-base font-bold">關閉預覽</button>
     </div>
   </div>
 
   <!-- ==================== 輕量提示 Toast ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-forest text-white text-xs sm:text-sm font-semibold shadow-xl text-center max-w-[92vw] border border-gold/40"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3.5 rounded-2xl bg-emeraldDeep text-white text-sm sm:text-base font-bold shadow-xl text-center max-w-[92vw] border border-warmGold/50"></div>
 
   <!-- ==================== JavaScript 核心邏輯 ==================== -->
   <script>
-    // ---------- 1. 後端串接常數與資料定義 ----------
+    // ---------- 1. 後端串接常數與資料 ----------
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxCUpxPrAMCixcsBtlVcOEggdqijwKwaGj0VN0LtbgePuv2uBi4leocuF31iHCT40EWSw/exec';
     const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1VsyA8in8-riZunrLh9haJ7Iugewz0CjDEXn_YWLFNv4/edit?usp=sharing';
 
-    const STORAGE_KEY_GAS = 'moe115_v4_gas_url';
-    const STORAGE_KEY_LOCAL = 'moe115_v4_local_records';
-    const SESSION_KEY_ADMIN = 'moe115_v4_admin_ok';
+    const STORAGE_KEY_GAS = 'moe115_v5_gas_url';
+    const STORAGE_KEY_LOCAL = 'moe115_v5_local_records';
+    const STORAGE_KEY_FS = 'moe115_v5_fontsize';
+    const SESSION_KEY_ADMIN = 'moe115_v5_admin_ok';
 
-    const MODULE_TITLES = ['', '願景與核心精神', '素養與AI代理人', '實務與平臺選用', '七大風險與倫理', '專業定位與起點'];
+    const MODULE_TITLES = ['', '願景精神', '框架與代理人', '教學實務', '七大風險', '專業定位'];
 
     const DIMENSIONS = [
       '核心理念與認知風險',
@@ -824,8 +873,101 @@
       '法規倫理與專業發展',
     ];
 
+    // Module 1: AI 人才方舟計畫六大子計畫
+    const ARK_PLANS = [
+      { title: '1. 新一代 AI 學習系統', desc: '建置分別支援教師（AI 助教）、學生（AI 家教）、校長（AI 決策助手）與家長（AI 幫手）的教育專屬系統。' },
+      { title: '2. 強化科技領域 AI 素養', desc: '編製 3 至 12 年級資訊科技 AI 素養補充教材與教案，並推動資訊科技教師增能培訓。' },
+      { title: '3. 智慧教育師資培育', desc: '成立跨師培聯盟推動數位與 AI 輔助師培課程改革，建立試辦學校與臨床教學實踐體系。' },
+      { title: '4. 多元數位教材與平臺', desc: '持續開發影音、互動、遊戲化與生成式 AI 教材，優化因材網與酷英網等適性學習平臺。' },
+      { title: '5. 一生一機與數位內容', desc: '補助採購數位內容與軟體，協助各縣市於四年內逐步達成「一生一機」並升級校園網路。' },
+      { title: '6. 教育大數據分析', desc: '維運教育大數據資料庫，提升校長、教師與行政人員之數據解讀與實證決策能力。' },
+    ];
+
+    // Module 2: 教師 / 學生素養框架資料
+    const FW_DATA = {
+      teacher: [
+        { title: '1. AI 倫理', desc: '取得理解：保護個資與辨識風險 → 深化應用：共訂班級公約與人類監督 → 創造轉型：創新倫理思辨教學。' },
+        { title: '2. AI 基礎與技術', desc: '取得理解：區分鑑別/生成/代理人 → 深化應用：精準提示與產出查核 → 創造轉型：自動化流程與校園治理。' },
+        { title: '3. AI 賦能教學', desc: '取得理解：評估工具適用性 → 深化應用：整合 AIPACK 與差異化引導 → 創造轉型：客製工具與動態人機協作。' },
+        { title: '4. AI 促進專業發展', desc: '取得理解：覺知角色轉型與自評 → 深化應用：數據反思與社群共備 → 創造轉型：引領負責任 AI 組織文化。' },
+      ],
+      student: [
+        { title: '1. AI 倫理', desc: '取得理解：批判思考與倫理困境 → 深化應用：遵守學術誠信與隱私保護 → 創造轉型：將設計倫理深化為習慣。' },
+        { title: '2. AI 基礎與技術', desc: '取得理解：理解運作原理與限制 → 深化應用：提示詞優化與多元協作 → 創造轉型：同理心驅動在地專案。' },
+        { title: '3. AI 賦能學習', desc: '取得理解：辨識 AI 輔助角色與界線 → 深化應用：掌握策略強化領域學習 → 創造轉型：開創自主學習協作計畫。' },
+        { title: '4. AI 系統設計', desc: '取得理解：理解系統設計原理與責任 → 深化應用：設計思維開發專案 → 創造轉型：跨領域迭代優化並促進福祉。' },
+      ],
+    };
+
+    // Module 2: 紅黃綠燈資料
+    const TRAFFIC_LIGHTS = {
+      red: {
+        title: '🔴 紅燈｜不使用 AI',
+        border: 'border-crimson bg-red-50/70',
+        titleColor: 'text-crimson',
+        purpose: '確認學生個人的基礎知識、核心技能與真實學習表現。',
+        rule: '測驗、口試、現場實作不開放 AI；嚴禁直接複製貼上、答案外包或輸入師生個資。',
+      },
+      yellow: {
+        title: '🟡 黃燈｜有條件協作（規劃／修改／除錯）',
+        border: 'border-warmGold bg-amber-50/70',
+        titleColor: 'text-goldAccent',
+        purpose: '支援腦力激盪、大綱規劃、草稿回饋或邏輯除錯。',
+        rule: '須先自行完成初稿，對 AI 建議進行查證、判斷與自行修改，並明確標記 AI 協助之處與修改理由。',
+      },
+      green: {
+        title: '🟢 綠燈｜全面運用與創新探究',
+        border: 'border-emeraldDeep bg-emerald-50/70',
+        titleColor: 'text-emeraldDeep',
+        purpose: '培養提示設計、AI 任務管理與解決複雜真實問題的能力。',
+        rule: '允許各階段廣泛運用 AI，但須保留重要提示歷程，並完整揭露人機分工、查證過程與成果限制。',
+      },
+    };
+
+    // Module 3: 教育型 vs 通用型 PK 資料
+    const PK_TOPICS = [
+      {
+        tab: '設計目的與課程',
+        edu: '專注支援教學實踐與達成學習目標，直接對應十二年國教課綱與知識節點，採「慢 AI」蘇格拉底提問鷹架。',
+        gen: '為全球大眾執行廣泛多元任務，與課綱無直接對應，易直接產出完整解答，須教師自行轉化與設防線。',
+      },
+      {
+        tab: '倫理護欄與適齡',
+        edu: '依學生年齡與發展階段設計安全邊界、內容過濾與學習歷程監控，降低不當內容風險。',
+        gen: '高度自由但缺乏預設教育場域保護機制，使用前須確認帳號年齡限制並由師長引導。',
+      },
+      {
+        tab: '資料隱私保護',
+        edu: '符合學生個人資料保護規範，不任意留存、轉移或商業化利用學生學習資料。',
+        gen: '依各商業平臺隱私政策而定，嚴禁輸入學生姓名、座號、成績、照片或輔導紀錄等敏感個資。',
+      },
+      {
+        tab: '潛在風險與代表',
+        edu: '風險相對較低，具官方或 A2 認證。代表工具：教育部因材網 e 度、酷英網 CoolE Bot。',
+        gen: '易有 AI 幻覺、隱性偏見與認知卸載風險。代表工具：ChatGPT、Gemini、Copilot。',
+      },
+    ];
+
+    // Module 3: 工具選用五原則
+    const FIVE_PRINCIPLES = [
+      { title: '1. 年齡適切', desc: '確認工具使用年齡限制、帳號條件與內容難度符合學生身心發展。' },
+      { title: '2. 學習目標', desc: '確認工具真正有助於理解、探究或表達，而非「為用科技而用科技」。' },
+      { title: '3. 資料安全', desc: '檢視隱私政策，嚴禁於通用型 AI 輸入任何可識別師生身分的資訊。' },
+      { title: '4. 課程相容', desc: '能自然融入課前、課中、課後流程，不額外增加過多操作負擔。' },
+      { title: '5. 保留人的判斷與思考', desc: '確保 AI 不取代教師專業評量與情感支持，亦不讓學生跳過思考歷程。' },
+    ];
+    let checkedPrinciples = new Set();
+
+    // Module 3: AIPACK 三階段
+    const AIPACK_STEPS = [
+      { title: '課前備課：分層素材與預習提問', desc: '運用 AI 協助拆解單元知識結構、產出多版本差異化學習單、改寫適齡文本與預習引導提問，並透過先備診斷預測學生迷思概念。' },
+      { title: '課中導學：提問回饋夥伴（不取代討論）', desc: '讓教育型 AI 擔任蘇格拉底式提問者與回饋者，協助釐清概念與除錯；同時保留小組共學、實作探究與口頭發表，避免學生只各自對螢幕對話。' },
+      { title: '課後延伸：數據診斷與精準補救', desc: '運用平臺學習紀錄與錯題分析安排補救或延伸任務；數據僅作教學調整輔助參考，絕不完全依賴 AI 自動評分作為學期唯一成績依據。' },
+    ];
+
+    // Module 4: 七大風險翻翻卡
     const RISK_CARDS = [
-      { title: '1. 錯假訊息吸收', risk: 'AI 產出流暢但虛構的新聞、深偽影音或假文獻，學生未經查證即吸收轉傳。', acronym: 'STEP 四步查證法', steps: 'S 看來源 (Sources)｜T 看時間 (Time)｜E 看證據 (Evidence)｜P 看觀點 (Perspectives)' },
+      { title: '1. 錯假訊息吸收', risk: 'AI 產出流暢但虛構的新聞、深偽影音或假文獻，學生未查證即吸收轉傳。', acronym: 'STEP 四步查證法', steps: 'S 看來源 (Sources)｜T 看時間 (Time)｜E 看證據 (Evidence)｜P 看觀點 (Perspectives)' },
       { title: '2. 認知卸載', risk: '過度依賴 AI 代寫或直接給答案，跳過思考歷程，造成假懂與評量退步。', acronym: 'THINK 思考原則', steps: 'T 先試一試｜H 只要提示｜I 用自己的話說｜N 換題再做｜K 確認真懂' },
       { title: '3. AI 幻覺與偏見', risk: 'AI 捏造不存在的文獻數據，或延續訓練資料中的性別、職業、文化刻板印象。', acronym: 'FACT 檢視四步驟', steps: 'F 找可疑內容｜A 追問依據｜C 查證比對｜T 修正與轉化' },
       { title: '4. 演算法資訊同溫層', risk: '平臺依點閱紀錄反覆推送相似立場，讓學生誤以為「大家都這樣想」。', acronym: 'OPEN 打開同溫層', steps: 'O 觀察推薦｜P 暫停情緒判斷｜E 探索不同來源｜N 說明判斷理由' },
@@ -834,7 +976,14 @@
       { title: '7. 情感依附錯位', risk: '因 AI 永遠順從有耐心，學生以 AI 陪伴取代真實朋友、家人與師生互動。', acronym: 'CARE 健康陪伴', steps: 'C 覺察感受｜A 辨識 AI 界線｜R 找真人面對｜E 練習真實互動' },
     ];
 
-    // 審定版 10 題情境單選題庫
+    // Module 5: 成長階梯
+    const GROWTH_STEPS = [
+      { title: 'STEP 01｜取得理解：覺知角色與工具體驗', desc: '參與 A3 數位素養、B3 教學指引培力或 B5 生成式 AI 工作坊；嘗試用 AI 協助備課、資料摘要與學習單初稿，並透過第七章自評表規劃個人增能方向。' },
+      { title: 'STEP 02｜深化應用：社群共備與數據反思', desc: '在專業學習社群（PLC）共同討論 AI 使用界線與評量規準；運用因材網等學習數據分析斷點實施差異化教學，或善用 AI 模擬學生與家長對話進行演練。' },
+      { title: 'STEP 03｜創造轉型：教學創新與引領文化', desc: '與 AI 共創跨領域探究課程、設計具人類監督節點的 AI 代理人流程；參與校本 AI 應用規範制定，引領校園建立安全、公平且以人為中心的學習文化。' },
+    ];
+
+    // 審定版 10 題情境單選題庫（完全依核定版原文）
     const QUIZ_DATA = [
       {
         id: 1, dimIdx: 0, short: '表現與學習的悖論',
@@ -931,7 +1080,6 @@
       ]},
     ];
 
-    // 內建示範數據（當雲端尚無資料或離線時備援顯示）
     const DEMO_RECORDS = [
       { ts:'2026/09/15 09:12', school:'匿名', name:'匿名', subject:'匿名', score:90, quizSec:215, answers:[1,2,1,2,0,1,1,2,1,0], self:[2,2,2,2] },
       { ts:'2026/09/15 09:18', school:'匿名', name:'匿名', subject:'匿名', score:80, quizSec:240, answers:[1,2,0,2,0,1,1,2,1,0], self:[2,2,2,1] },
@@ -945,39 +1093,15 @@
 
     function getTierByScore(score) {
       if (score >= 90) {
-        return {
-          title: '🏆 AI 教育領航設計師',
-          shortTitle: 'AI 教育領航設計師',
-          passed: true,
-          status: '特優通過｜創造轉型級',
-          comment: '精準掌握「以人為中心」與「慢 AI」教學精髓，具備引領校園 AI 倫理與創新教學的卓越視野！',
-        };
+        return { title: '🏆 AI 教育領航設計師', shortTitle: 'AI 教育領航設計師', passed: true, status: '特優通過｜創造轉型級', comment: '精準掌握「以人為中心」與「慢 AI」教學精髓，具備引領校園 AI 倫理與創新教學的卓越視野！' };
       }
       if (score >= 80) {
-        return {
-          title: '🌟 人機協作實踐家',
-          shortTitle: '人機協作實踐家',
-          passed: true,
-          status: '優良通過｜深化應用級',
-          comment: '熟稔 AIPACK 整合與紅黃綠燈課堂邊界，能穩健引導學生在 AI 協作中保留深度思考！',
-        };
+        return { title: '🌟 人機協作實踐家', shortTitle: '人機協作實踐家', passed: true, status: '優良通過｜深化應用級', comment: '熟稔 AIPACK 整合與紅黃綠燈課堂邊界，能穩健引導學生在 AI 協作中保留深度思考！' };
       }
       if (score >= 60) {
-        return {
-          title: '🧭 慢 AI 素養探索者',
-          shortTitle: '慢 AI 素養探索者',
-          passed: true,
-          status: '合格通過｜取得理解級',
-          comment: '已建立關鍵的 AI 風險防範與倫理護欄意識，持續透過共備與實踐即可邁向深化應用！',
-        };
+        return { title: '🧭 慢 AI 素養探索者', shortTitle: '慢 AI 素養探索者', passed: true, status: '合格通過｜取得理解級', comment: '已建立關鍵的 AI 風險防範與倫理護欄意識，持續透過共備與實踐即可邁向深化應用！' };
       }
-      return {
-        title: '🌱 數位教學啟航新星',
-        shortTitle: '數位教學啟航新星',
-        passed: false,
-        status: '完成暖身｜建議複習再挑戰',
-        comment: '已踏出認識 115 年 AI 教學指引的第一步！建議檢視下方逐題解析後再次挑戰，領取通過認證證書！',
-      };
+      return { title: '🌱 數位教學啟航新星', shortTitle: '數位教學啟航新星', passed: false, status: '完成暖身｜建議複習再挑戰', comment: '已踏出認識 115 年 AI 教學指引的第一步！建議檢視下方逐題解析後再次挑戰，領取通過認證證書！' };
     }
 
     // ---------- 2. 狀態管理 ----------
@@ -985,9 +1109,8 @@
     let currentModule = 1;
     let currentAdminSub = 'charts';
     let readingSeconds = 0;
-    let readingTimerInterval = null;
-    let quizAnswers = {};       // key: 1..10, value: 0..3
-    let selfEvalAnswers = {};   // key: 'se1'..'se4', value: 1..3
+    let quizAnswers = {};
+    let selfEvalAnswers = {};
     let quizStartTime = null;
     let quizTimerInterval = null;
     let lastResultRecord = null;
@@ -999,7 +1122,22 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      // 套用字體大小（預設 19px 大字體友善手機閱讀）
+      const savedFs = Number(localStorage.getItem(STORAGE_KEY_FS)) || 19;
+      setFontSize(savedFs, false);
+
+      // 初始化五大模組互動元件
+      switchAiSpeed('slow');
+      renderArkPills(0);
+      switchFramework('teacher');
+      setTrafficLight('yellow');
+      renderPkTabs(0);
+      renderPrinciplesChecklist();
+      setAipackStep(0);
       renderRiskCards();
+      setGrowthStep(0);
+
+      // 初始化測驗與自評
       renderQuiz();
       renderSelfEval();
       updateProgressCounter();
@@ -1009,8 +1147,7 @@
       const sheetLink = document.getElementById('open-sheet-link');
       if (sheetLink) sheetLink.href = DEFAULT_SHEET_URL;
 
-      // 追蹤導讀閱讀秒數
-      readingTimerInterval = setInterval(() => {
+      setInterval(() => {
         if (currentTab === 'guide') readingSeconds++;
       }, 1000);
 
@@ -1018,7 +1155,26 @@
       setModule(1);
     });
 
-    // ---------- 3. 分頁與模組導覽 ----------
+    // ---------- 3. 字體大小切換器 ----------
+    function setFontSize(px, notify = true) {
+      document.documentElement.style.fontSize = `${px}px`;
+      localStorage.setItem(STORAGE_KEY_FS, String(px));
+      [17, 19, 21].forEach((size) => {
+        const btn = document.getElementById(`fs-btn-${size}`);
+        if (!btn) return;
+        if (size === px) {
+          btn.className = 'min-h-[36px] px-2.5 rounded-lg font-extrabold bg-emeraldDeep text-white shadow-sm transition-all ' + (size === 17 ? 'text-xs' : size === 19 ? 'text-sm' : 'text-base');
+        } else {
+          btn.className = 'min-h-[36px] px-2.5 rounded-lg font-bold text-stone-600 hover:text-emeraldDeep transition-all ' + (size === 17 ? 'text-xs' : size === 19 ? 'text-sm' : 'text-base');
+        }
+      });
+      if (notify) {
+        const label = px === 17 ? '標準 (17px)' : px === 19 ? '大字體 (19px)' : '特大字體 (21px)';
+        showToast(`已切換為${label}`);
+      }
+    }
+
+    // ---------- 4. 主分頁與五大模組導覽 ----------
     function switchTab(tab) {
       currentTab = tab;
       ['guide', 'quiz', 'admin'].forEach((t) => {
@@ -1027,19 +1183,15 @@
         const btn = document.getElementById(`nav-${t}`);
         if (btn) {
           if (t === tab) {
-            btn.className = 'min-h-[52px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition-all flex items-center justify-center gap-1';
+            btn.className = 'min-h-[48px] px-2 rounded-xl text-[15px] sm:text-base font-bold bg-emeraldDeep text-white shadow-sm transition-all flex items-center justify-center gap-1.5';
           } else {
-            btn.className = 'min-h-[52px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1';
+            btn.className = 'min-h-[48px] px-2 rounded-xl text-[15px] sm:text-base font-bold text-stone-600 hover:bg-stone-100 transition-all flex items-center justify-center gap-1.5';
           }
         }
       });
 
-      if (tab === 'quiz' && !quizStartTime && !lastResultRecord) {
-        startQuizTimer();
-      }
-      if (tab === 'admin') {
-        checkAdminAuthView();
-      }
+      if (tab === 'quiz' && !quizStartTime && !lastResultRecord) startQuizTimer();
+      if (tab === 'admin') checkAdminAuthView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1050,34 +1202,28 @@
         if (panel) panel.classList.toggle('hidden', i !== num);
         const pill = document.getElementById(`mod-btn-${i}`);
         if (pill) {
-          const spanClass = i === 5 ? 'col-span-2 sm:col-span-1 ' : '';
           if (i === num) {
-            pill.className = `${spanClass}min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all bg-emerald-50 border-forest text-forest shadow-sm`;
+            pill.className = 'shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all bg-emerald-50 border-emeraldDeep text-emeraldDeep shadow-sm';
           } else {
-            pill.className = `${spanClass}min-h-[52px] px-3 py-2 rounded-xl text-left border transition-all bg-white border-slate-200 text-slate-600 hover:border-slate-300`;
+            pill.className = 'shrink-0 min-h-[52px] px-3.5 py-2 rounded-xl text-left border-2 transition-all bg-white border-stone-200 text-stone-600 hover:border-stone-300';
           }
         }
       }
 
       const pct = num * 20;
-      const bar = document.getElementById('guide-progress-bar');
-      const pctEl = document.getElementById('guide-progress-pct');
-      const labelEl = document.getElementById('guide-progress-label');
-      if (bar) bar.style.width = `${pct}%`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (labelEl) labelEl.textContent = `目前單元：模組 ${num} / 5（${MODULE_TITLES[num]}）`;
+      document.getElementById('guide-progress-bar').style.width = `${pct}%`;
+      document.getElementById('guide-progress-pct').textContent = `${pct}%`;
+      document.getElementById('guide-progress-label').textContent = `單元 ${num} / 5：${MODULE_TITLES[num]}`;
 
       const prevBtn = document.getElementById('btn-prev-mod');
       const nextBtn = document.getElementById('btn-next-mod');
-      if (prevBtn) prevBtn.disabled = num === 1;
-      if (nextBtn) {
-        if (num === 5) {
-          nextBtn.textContent = '前往自評測驗 →';
-          nextBtn.onclick = () => switchTab('quiz');
-        } else {
-          nextBtn.textContent = '下一單元 →';
-          nextBtn.onclick = () => changeModule(1);
-        }
+      prevBtn.disabled = num === 1;
+      if (num === 5) {
+        nextBtn.textContent = '前往自評測驗 →';
+        nextBtn.onclick = () => switchTab('quiz');
+      } else {
+        nextBtn.textContent = '下一單元 →';
+        nextBtn.onclick = () => changeModule(1);
       }
     }
 
@@ -1103,44 +1249,167 @@
       }
     }
 
-    function switchFramework(type) {
-      document.getElementById('fw-teacher').classList.toggle('hidden', type !== 'teacher');
-      document.getElementById('fw-student').classList.toggle('hidden', type !== 'student');
-      const bt = document.getElementById('fw-btn-teacher');
-      const bs = document.getElementById('fw-btn-student');
-      if (type === 'teacher') {
-        bt.className = 'min-h-[52px] rounded-lg text-xs sm:text-sm font-bold bg-white text-forest shadow-sm transition-all';
-        bs.className = 'min-h-[52px] rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition-all';
+    // ---------- 5. 各模組專屬互動元件 ----------
+    // Module 1B: 快慢 AI 切換
+    function switchAiSpeed(mode) {
+      const btnFast = document.getElementById('ai-speed-fast');
+      const btnSlow = document.getElementById('ai-speed-slow');
+      const panel = document.getElementById('ai-speed-panel');
+      if (mode === 'fast') {
+        btnFast.className = 'min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-extrabold bg-crimson text-white shadow-sm transition-all';
+        btnSlow.className = 'min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-bold text-stone-600 transition-all';
+        panel.className = 'p-5 sm:p-6 rounded-2xl border-2 border-red-200 bg-red-50/60 space-y-2';
+        panel.innerHTML = `
+          <div class="text-lg font-extrabold text-crimson">⚡ 快 AI：工具外包的隱憂</div>
+          <p class="text-[16px] sm:text-lg text-stone-700 leading-relaxed">一遇困難就直接拍照求解答、3 分鐘生成完整心得。雖然省時快速，卻剝奪了學生思考、試錯與修正的歷程，導致<strong>理解淺化與認知卸載</strong>。</p>
+        `;
       } else {
-        bs.className = 'min-h-[52px] rounded-lg text-xs sm:text-sm font-bold bg-white text-gold shadow-sm transition-all';
-        bt.className = 'min-h-[52px] rounded-lg text-xs sm:text-sm font-bold text-slate-600 transition-all';
+        btnSlow.className = 'min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-extrabold bg-emeraldDeep text-white shadow-sm transition-all';
+        btnFast.className = 'min-h-[54px] px-3 rounded-xl text-[15px] sm:text-base font-bold text-stone-600 transition-all';
+        panel.className = 'p-5 sm:p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 space-y-2';
+        panel.innerHTML = `
+          <div class="text-lg font-extrabold text-emeraldDeep">🐢 慢 AI：本指引核心教育精神</div>
+          <p class="text-[16px] sm:text-lg text-stone-700 leading-relaxed">不追求讓 AI 加速完成所有任務，而是刻意在人機協作中保留<strong>提問、查證、討論、修正與反思</strong>的時間，讓學生經歷必要的認知掙扎，發展真正的判斷力。</p>
+        `;
       }
     }
 
+    // Module 1C: 方舟計畫六大主軸
+    function renderArkPills(activeIdx) {
+      document.getElementById('ark-pills').innerHTML = ARK_PLANS.map((p, idx) => `
+        <button type="button" onclick="renderArkPills(${idx})" class="min-h-[46px] px-3.5 py-2 rounded-xl text-sm sm:text-[15px] font-bold border-2 transition-all ${
+          idx === activeIdx
+            ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+            : 'bg-white text-stone-700 border-stone-200 hover:border-emeraldDeep/40'
+        }">${p.title}</button>
+      `).join('');
+      const item = ARK_PLANS[activeIdx];
+      document.getElementById('ark-detail-box').innerHTML = `<strong class="text-emeraldDeep block mb-1">${item.title}</strong>${item.desc}`;
+    }
+
+    // Module 2A: 教師 / 學生素養切換
+    function switchFramework(type) {
+      const bt = document.getElementById('fw-btn-teacher');
+      const bs = document.getElementById('fw-btn-student');
+      if (type === 'teacher') {
+        bt.className = 'min-h-[54px] rounded-xl text-[15px] sm:text-base font-extrabold bg-emeraldDeep text-white shadow-sm transition-all';
+        bs.className = 'min-h-[54px] rounded-xl text-[15px] sm:text-base font-bold text-stone-600 transition-all';
+      } else {
+        bs.className = 'min-h-[54px] rounded-xl text-[15px] sm:text-base font-extrabold bg-warmGold text-emeraldDeep shadow-sm transition-all';
+        bt.className = 'min-h-[54px] rounded-xl text-[15px] sm:text-base font-bold text-stone-600 transition-all';
+      }
+      const accent = type === 'teacher' ? 'text-emeraldDeep' : 'text-goldAccent';
+      document.getElementById('fw-cards-container').innerHTML = FW_DATA[type].map((item) => `
+        <div class="p-5 rounded-2xl bg-paper border border-stone-200 space-y-1.5">
+          <div class="font-extrabold text-lg ${accent}">${item.title}</div>
+          <p class="text-[15px] sm:text-base text-stone-700 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Module 2C: 互動紅綠燈燈箱
+    function setTrafficLight(color) {
+      const activeStyles = {
+        red: 'bg-crimson text-white border-crimson shadow-md',
+        yellow: 'bg-warmGold text-emeraldDeep border-warmGold shadow-md',
+        green: 'bg-emeraldDeep text-white border-emeraldDeep shadow-md',
+      };
+      ['red', 'yellow', 'green'].forEach((c) => {
+        const btn = document.getElementById(`tl-btn-${c}`);
+        btn.className = 'min-h-[56px] px-4 rounded-2xl border-2 text-base font-extrabold transition-all flex items-center justify-center gap-2 ' + (c === color ? activeStyles[c] : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50');
+      });
+      const data = TRAFFIC_LIGHTS[color];
+      const panel = document.getElementById('tl-display-panel');
+      panel.className = `p-5 sm:p-6 rounded-2xl border-2 transition-all space-y-2.5 ${data.border}`;
+      panel.innerHTML = `
+        <div class="text-xl font-extrabold ${data.titleColor}">${data.title}</div>
+        <p class="text-[16px] text-charcoal"><strong>教學目的：</strong>${data.purpose}</p>
+        <p class="text-[16px] text-charcoal"><strong>學生規範：</strong>${data.rule}</p>
+      `;
+    }
+
+    // Module 3A: PK 對決切換卡
+    function renderPkTabs(activeIdx) {
+      document.getElementById('pk-topic-tabs').innerHTML = PK_TOPICS.map((t, idx) => `
+        <button type="button" onclick="renderPkTabs(${idx})" class="min-h-[46px] px-4 py-2 rounded-xl text-sm sm:text-[15px] font-bold border-2 transition-all ${
+          idx === activeIdx
+            ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+            : 'bg-white text-stone-700 border-stone-200 hover:border-emeraldDeep/40'
+        }">${t.tab}</button>
+      `).join('');
+      const item = PK_TOPICS[activeIdx];
+      document.getElementById('pk-cards-panel').innerHTML = `
+        <div class="p-5 rounded-2xl bg-emerald-50/75 border-2 border-emerald-200 space-y-2">
+          <div class="text-lg font-extrabold text-emeraldDeep">🏫 教育型 AI（優先選用）</div>
+          <p class="text-[16px] text-charcoal leading-relaxed">${item.edu}</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-paper border-2 border-stone-200 space-y-2">
+          <div class="text-lg font-extrabold text-stone-700">🌐 通用型 AI（須設防線）</div>
+          <p class="text-[16px] text-stone-700 leading-relaxed">${item.gen}</p>
+        </div>
+      `;
+    }
+
+    // Module 3B: 五原則互動勾選單
+    function renderPrinciplesChecklist() {
+      document.getElementById('checklist-counter').textContent = `已檢核 ${checkedPrinciples.size} / 5 項`;
+      document.getElementById('principles-checklist').innerHTML = FIVE_PRINCIPLES.map((p, idx) => {
+        const done = checkedPrinciples.has(idx);
+        return `
+          <button type="button" onclick="togglePrinciple(${idx})" class="w-full min-h-[58px] text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${
+            done ? 'border-emeraldDeep bg-emerald-50/70' : 'border-stone-200 bg-paper hover:border-emeraldDeep/40'
+          }">
+            <span class="w-7 h-7 mt-0.5 rounded-lg flex items-center justify-center text-sm font-black shrink-0 ${
+              done ? 'bg-emeraldDeep text-white' : 'bg-white border-2 border-stone-300 text-transparent'
+            }">✓</span>
+            <div>
+              <div class="text-[16px] sm:text-lg font-bold ${done ? 'text-emeraldDeep' : 'text-charcoal'}">${p.title}</div>
+              <p class="text-[15px] text-stone-600 mt-0.5">${p.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePrinciple(idx) {
+      if (checkedPrinciples.has(idx)) checkedPrinciples.delete(idx);
+      else checkedPrinciples.add(idx);
+      renderPrinciplesChecklist();
+    }
+
+    // Module 3C: AIPACK 三段流程
+    function setAipackStep(idx) {
+      [0, 1, 2].forEach((i) => {
+        const btn = document.getElementById(`aipack-btn-${i}`);
+        btn.className = 'min-h-[50px] rounded-xl text-[15px] sm:text-base font-bold transition-all ' + (i === idx ? 'bg-warmGold text-emeraldDeep shadow-sm' : 'text-emerald-100 hover:bg-white/10');
+      });
+      const step = AIPACK_STEPS[idx];
+      document.getElementById('aipack-panel').innerHTML = `<strong class="text-amber-300 block mb-1.5 text-lg">${step.title}</strong>${step.desc}`;
+    }
+
+    // Module 4: 7 張加大版 3D 翻翻卡
     function renderRiskCards() {
-      const grid = document.getElementById('risk-cards-grid');
-      if (!grid) return;
-      grid.innerHTML = RISK_CARDS.map((c, idx) => `
+      document.getElementById('risk-cards-grid').innerHTML = RISK_CARDS.map((c, idx) => `
         <div class="flip-scene cursor-pointer" onclick="toggleRiskCard(${idx})">
           <div id="risk-inner-${idx}" class="flip-card-inner">
-            <div class="flip-face bg-paper border border-slate-200 shadow-sm hover:border-forest/50">
+            <div class="flip-face bg-paper border-2 border-stone-200 shadow-sm hover:border-emeraldDeep/50">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-roseWarn">風險 ${idx + 1}</span>
-                <span class="text-[11px] font-semibold text-forest">點擊翻面 ↻</span>
+                <span class="text-sm font-extrabold text-crimson">風險 ${idx + 1}</span>
+                <span class="text-sm font-bold text-emeraldDeep">點擊翻面 ↻</span>
               </div>
               <div class="my-auto py-1">
-                <h4 class="font-bold text-base text-ink">${c.title}</h4>
-                <p class="text-xs text-slate-600 leading-relaxed mt-1">${c.risk}</p>
+                <h4 class="font-extrabold text-lg text-charcoal">${c.title}</h4>
+                <p class="text-[15px] text-stone-600 leading-relaxed mt-1.5">${c.risk}</p>
               </div>
             </div>
-            <div class="flip-face flip-face-back bg-forest text-white border border-gold/40 shadow-md">
+            <div class="flip-face flip-face-back bg-emeraldDeep text-white border-2 border-warmGold/60 shadow-md">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-goldBright">教學因應口訣</span>
-                <span class="text-[11px] font-semibold text-emerald-200">點擊翻回 ↺</span>
+                <span class="text-sm font-extrabold text-amber-300">教學因應口訣</span>
+                <span class="text-sm font-bold text-emerald-200">點擊翻回 ↺</span>
               </div>
               <div class="my-auto py-1">
-                <h4 class="font-bold text-base text-goldBright">${c.acronym}</h4>
-                <p class="text-xs text-emerald-50 leading-relaxed mt-1">${c.steps}</p>
+                <h4 class="font-extrabold text-lg text-amber-300">${c.acronym}</h4>
+                <p class="text-[15px] text-emerald-50 leading-relaxed mt-1.5">${c.steps}</p>
               </div>
             </div>
           </div>
@@ -1158,35 +1427,47 @@
       document.getElementById('law-chevron').classList.toggle('rotate-180');
     }
 
-    // ---------- 4. 測驗與自評表（高穩定度 Button 選項） ----------
+    // Module 5: 三層級互動成長階梯
+    function setGrowthStep(idx) {
+      [0, 1, 2].forEach((i) => {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (i === idx) {
+          btn.className = 'min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all bg-emeraldDeep text-white border-emeraldDeep shadow-md';
+        } else {
+          btn.className = 'min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all bg-white text-stone-700 border-stone-200 hover:border-emeraldDeep/40';
+        }
+      });
+      const s = GROWTH_STEPS[idx];
+      document.getElementById('growth-step-panel').innerHTML = `<strong class="text-emeraldDeep text-lg block mb-1.5">${s.title}</strong>${s.desc}`;
+    }
+
+    // ---------- 6. 測驗與自評表 ----------
     function startQuizTimer() {
       clearInterval(quizTimerInterval);
       quizStartTime = Date.now();
       const badge = document.getElementById('quiz-timer-badge');
-      if (badge) badge.textContent = '作答計時：00:00';
+      if (badge) badge.textContent = '計時 00:00';
       quizTimerInterval = setInterval(() => {
         const sec = Math.floor((Date.now() - quizStartTime) / 1000);
         const mm = String(Math.floor(sec / 60)).padStart(2, '0');
         const ss = String(sec % 60).padStart(2, '0');
-        if (badge) badge.textContent = `作答計時：${mm}:${ss}`;
+        if (badge) badge.textContent = `計時 ${mm}:${ss}`;
       }, 1000);
     }
 
     function renderQuiz() {
       const container = document.getElementById('quiz-questions-list');
-      if (!container) return;
       const letters = ['A', 'B', 'C', 'D'];
-
       container.innerHTML = QUIZ_DATA.map((q) => {
         const selected = quizAnswers[q.id];
         return `
-          <div id="q-card-${q.id}" class="bg-white rounded-2xl border-2 border-slate-200/80 p-5 sm:p-6 shadow-sm transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-xs font-extrabold text-forest">第 ${q.id} 題</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">${DIMENSIONS[q.dimIdx]}</span>
+          <div id="q-card-${q.id}" class="bg-white rounded-3xl border-2 border-stone-200 p-5 sm:p-7 shadow-sm transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-sm font-extrabold text-emeraldDeep">第 ${q.id} 題</span>
+              <span class="px-3 py-0.5 rounded-full bg-stone-100 text-stone-600 text-xs sm:text-sm font-semibold">${DIMENSIONS[q.dimIdx]}</span>
             </div>
-            <p class="text-sm sm:text-base font-bold text-ink leading-relaxed mb-4">${q.question}</p>
-            <div class="space-y-2.5">
+            <p class="text-[18px] sm:text-xl font-bold text-charcoal leading-relaxed mb-4">${q.question}</p>
+            <div class="space-y-3">
               ${q.options.map((opt, oIdx) => {
                 const isSelected = selected === oIdx;
                 const cleanText = opt.replace(/^[A-D]\.\s*/, '');
@@ -1194,20 +1475,18 @@
                   <button
                     type="button"
                     onclick="selectQuizOption(${q.id}, ${oIdx})"
-                    class="w-full min-h-[52px] text-left p-3.5 rounded-xl border-2 transition-all flex items-center gap-3 ${
+                    class="w-full min-h-[56px] text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${
                       isSelected
-                        ? 'border-forest bg-[#ECFDF5] shadow-sm'
-                        : 'border-slate-200 bg-white hover:border-forest/40 hover:bg-paper'
+                        ? 'border-emeraldDeep bg-emerald-50/90 shadow-sm'
+                        : 'border-stone-200 bg-white hover:border-emeraldDeep/40 hover:bg-paper'
                     }"
                   >
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 transition-all ${
-                      isSelected
-                        ? 'bg-forest text-white'
-                        : 'bg-slate-100 text-slate-600'
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black shrink-0 ${
+                      isSelected ? 'bg-emeraldDeep text-white' : 'bg-stone-100 text-stone-600'
                     }">
                       ${isSelected ? '✓' : letters[oIdx]}
                     </span>
-                    <span class="text-xs sm:text-sm leading-relaxed ${isSelected ? 'font-bold text-forest' : 'text-slate-700'}">${cleanText}</span>
+                    <span class="text-[17px] sm:text-lg leading-snug ${isSelected ? 'font-bold text-emeraldDeep' : 'font-medium text-charcoal'}">${cleanText}</span>
                   </button>
                 `;
               }).join('')}
@@ -1225,35 +1504,33 @@
 
     function renderSelfEval() {
       const container = document.getElementById('self-eval-list');
-      if (!container) return;
-
       container.innerHTML = SELF_EVAL_ITEMS.map((item) => {
         const selectedVal = selfEvalAnswers[item.id];
         return `
-          <div id="se-card-${item.id}" class="bg-white rounded-2xl border-2 border-slate-200/80 p-5 sm:p-6 shadow-sm transition-all">
-            <div class="font-bold text-sm sm:text-base text-ink mb-3.5">${item.title}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div id="se-card-${item.id}" class="bg-white rounded-3xl border-2 border-stone-200 p-5 sm:p-7 shadow-sm transition-all">
+            <div class="font-extrabold text-lg sm:text-xl text-charcoal mb-4">${item.title}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               ${item.levels.map((lv) => {
                 const isSelected = selectedVal === lv.val;
                 return `
                   <button
                     type="button"
                     onclick="selectSelfEval('${item.id}', ${lv.val})"
-                    class="w-full min-h-[60px] text-left p-3.5 rounded-xl border-2 transition-all flex flex-col justify-between gap-1.5 ${
+                    class="w-full min-h-[64px] text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-2 ${
                       isSelected
-                        ? 'border-forest bg-[#ECFDF5] shadow-sm'
-                        : 'border-slate-200 bg-white hover:border-forest/40 hover:bg-paper'
+                        ? 'border-emeraldDeep bg-emerald-50/90 shadow-sm'
+                        : 'border-stone-200 bg-white hover:border-emeraldDeep/40 hover:bg-paper'
                     }"
                   >
-                    <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                        isSelected ? 'bg-forest text-white' : 'bg-slate-100 text-slate-600'
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black shrink-0 ${
+                        isSelected ? 'bg-emeraldDeep text-white' : 'bg-stone-100 text-stone-600'
                       }">
                         ${isSelected ? '✓' : lv.val}
                       </span>
-                      <span class="text-xs sm:text-sm font-bold ${isSelected ? 'text-forest' : 'text-ink'}">${lv.name}</span>
+                      <span class="text-base font-extrabold ${isSelected ? 'text-emeraldDeep' : 'text-charcoal'}">${lv.name}</span>
                     </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">${lv.desc}</p>
+                    <p class="text-[15px] text-stone-600 leading-relaxed">${lv.desc}</p>
                   </button>
                 `;
               }).join('')}
@@ -1272,11 +1549,8 @@
     function updateProgressCounter() {
       const qDone = QUIZ_DATA.filter((q) => quizAnswers[q.id] !== undefined).length;
       const seDone = SELF_EVAL_ITEMS.filter((item) => selfEvalAnswers[item.id] !== undefined).length;
-      const totalDone = qDone + seDone;
       const el = document.getElementById('quiz-live-progress');
-      if (el) {
-        el.textContent = `作答進度：已完成 ${totalDone} / 14 題（10 題情境測驗 + 4 項素養自評）`;
-      }
+      if (el) el.textContent = `進度：已完成 ${qDone + seDone} / 14 題`;
     }
 
     function generateCertId() {
@@ -1286,12 +1560,10 @@
       return `MOE115-${ymd}-${rand}`;
     }
 
-    // ---------- 5. 送出測驗（嚴格 === undefined 檢查 + 匿名回傳） ----------
     async function submitQuiz() {
       const missingLabels = [];
       let firstMissingEl = null;
 
-      // 檢查 10 題單選（絕對不可用 !quizAnswers[q.id]，因為選項 A 為 0）
       for (const q of QUIZ_DATA) {
         if (quizAnswers[q.id] === undefined) {
           missingLabels.push(`Q${q.id}`);
@@ -1302,8 +1574,6 @@
           }
         }
       }
-
-      // 檢查 4 項素養自評
       for (const item of SELF_EVAL_ITEMS) {
         if (selfEvalAnswers[item.id] === undefined) {
           missingLabels.push(item.short);
@@ -1316,10 +1586,8 @@
       }
 
       if (missingLabels.length > 0) {
-        if (firstMissingEl) {
-          firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        showToast(`尚有未完成項目：${missingLabels.slice(0, 5).join('、')}${missingLabels.length > 5 ? ' 等' : ''}，請完成後再送出！`);
+        if (firstMissingEl) firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`尚有未完成項目：${missingLabels.slice(0, 5).join('、')}${missingLabels.length > 5 ? ' 等' : ''}`);
         return;
       }
 
@@ -1350,39 +1618,24 @@
       const ts = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const certId = generateCertId();
 
-      // 匿名寫入紀錄（絕不重複寫入，個人資料僅供本地證書套印）
       const record = {
-        ts,
-        certId,
-        school: '匿名',
-        name: '匿名',
-        subject: '匿名',
-        stage: '',
-        readSeconds: readingSeconds,
-        quizSec,
-        score,
-        passed: tier.passed,
-        title: tier.shortTitle,
-        dimRates,
-        answers: answersArr,
-        correctFlags,
-        self: selfArr,
+        ts, certId,
+        school: '匿名', name: '匿名', subject: '匿名', stage: '',
+        readSec: readingSeconds, quizSec,
+        score, passed: tier.passed, title: tier.shortTitle,
+        dimRates, answers: answersArr, correctFlags, self: selfArr,
       };
       lastResultRecord = record;
 
-      // 寫入本機紀錄
       const localList = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL) || '[]');
       localList.unshift(record);
       localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(localList));
 
-      // 切換至結果與證書畫面
       renderResultView(record);
 
-      // 同步至雲端 GAS
       const syncBanner = document.getElementById('sync-status-banner');
       const syncText = document.getElementById('sync-status-text');
       const gasUrl = getGasUrl();
-
       if (gasUrl) {
         try {
           await fetch(gasUrl, {
@@ -1390,20 +1643,16 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(record),
           });
-          if (syncBanner && syncText) {
-            syncBanner.className = 'flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 text-xs sm:text-sm font-bold text-forest';
-            syncText.textContent = '✅ 匿名測驗結果已成功同步至雲端試算表！您現在可於下方套印個人證書。';
-          }
+          syncBanner.className = 'px-4 py-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 text-sm sm:text-base font-bold text-emeraldDeep';
+          syncText.textContent = '✅ 匿名測驗結果已成功同步至雲端試算表！您現在可於下方套印個人證書。';
         } catch (err) {
-          if (syncBanner && syncText) {
-            syncBanner.className = 'flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-amber-200 bg-amber-50/80 text-xs sm:text-sm font-bold text-amber-800';
-            syncText.textContent = '⚠️ 目前網路連線異常，紀錄已暫存於本機，證書仍可正常客製下載。';
-          }
+          syncBanner.className = 'px-4 py-3.5 rounded-2xl border border-amber-200 bg-amber-50 text-sm sm:text-base font-bold text-amber-800';
+          syncText.textContent = '⚠️ 目前網路連線異常，紀錄已暫存於本機，證書仍可正常客製下載。';
         }
       }
     }
 
-    // ---------- 6. 結果頁、個人雷達/長條圖與高解析度 Canvas 證書 ----------
+    // ---------- 7. 結果頁與高解析度證書 ----------
     function renderResultView(record) {
       document.getElementById('quiz-form-view').classList.add('hidden');
       document.getElementById('quiz-result-view').classList.remove('hidden');
@@ -1415,11 +1664,7 @@
       document.getElementById('res-score-num').textContent = record.score;
       document.getElementById('res-comment-text').textContent = tier.comment;
 
-      // 繪製個人五大向度長條圖
-      if (personalDimChart) {
-        personalDimChart.destroy();
-        personalDimChart = null;
-      }
+      if (personalDimChart) { personalDimChart.destroy(); personalDimChart = null; }
       personalDimChart = new Chart(document.getElementById('chart-personal-dims'), {
         type: 'bar',
         data: {
@@ -1427,9 +1672,9 @@
           datasets: [{
             label: '掌握度 (%)',
             data: record.dimRates,
-            backgroundColor: record.dimRates.map((v) => (v >= 50 ? '#14362B' : '#E11D48')),
+            backgroundColor: record.dimRates.map((v) => (v >= 50 ? '#0f3d33' : '#dc2626')),
             borderRadius: 6,
-            maxBarThickness: 26,
+            maxBarThickness: 28,
           }],
         },
         options: {
@@ -1441,32 +1686,29 @@
         },
       });
 
-      // 逐題詳解
-      const expContainer = document.getElementById('res-explanations');
-      expContainer.innerHTML = QUIZ_DATA.map((q, idx) => {
+      document.getElementById('res-explanations').innerHTML = QUIZ_DATA.map((q, idx) => {
         const chosen = record.answers[idx];
         const isRight = chosen === q.answer;
         return `
-          <div class="bg-white rounded-2xl border ${isRight ? 'border-emerald-200' : 'border-rose-200'} p-4 sm:p-5 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold ${isRight ? 'text-forest' : 'text-roseWarn'}">
+          <div class="bg-white rounded-2xl border-2 ${isRight ? 'border-emerald-200' : 'border-red-200'} p-5 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-extrabold ${isRight ? 'text-emeraldDeep' : 'text-crimson'}">
                 Q${q.id}・${q.short}（${isRight ? '答對 ✓' : '答錯 ✕'}）
               </span>
-              <span class="text-[11px] font-semibold text-slate-500">${DIMENSIONS[q.dimIdx]}</span>
+              <span class="text-xs sm:text-sm font-semibold text-stone-500">${DIMENSIONS[q.dimIdx]}</span>
             </div>
-            <p class="text-xs sm:text-sm font-bold text-ink leading-relaxed">${q.question}</p>
-            <div class="text-xs space-y-1 pt-1">
-              <div class="${isRight ? 'text-forest font-bold' : 'text-roseWarn font-bold'}">您的作答：${q.options[chosen] || '未作答'}</div>
-              ${!isRight ? `<div class="text-forest font-bold">正確答案：${q.options[q.answer]}</div>` : ''}
+            <p class="text-[17px] font-bold text-charcoal leading-relaxed">${q.question}</p>
+            <div class="text-[15px] space-y-1 pt-1">
+              <div class="${isRight ? 'text-emeraldDeep font-bold' : 'text-crimson font-bold'}">您的作答：${q.options[chosen] || '未作答'}</div>
+              ${!isRight ? `<div class="text-emeraldDeep font-bold">正確答案：${q.options[q.answer]}</div>` : ''}
             </div>
-            <div class="p-3 rounded-xl bg-paper border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-              <strong class="text-forest">指引解析：</strong>${q.explanation}
+            <div class="p-3.5 rounded-xl bg-paper border border-stone-200 text-[15px] text-stone-700 leading-relaxed">
+              <strong class="text-emeraldDeep">指引解析：</strong>${q.explanation}
             </div>
           </div>
         `;
       }).join('');
 
-      // 立即繪製證書
       drawCertificateCanvas();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1476,8 +1718,7 @@
       const canvas = document.getElementById('cert-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const W = 1080;
-      const H = 1520;
+      const W = 1080, H = 1520;
       const r = lastResultRecord;
       const tier = getTierByScore(r.score);
 
@@ -1488,24 +1729,20 @@
       const displayName = name || '匿名教師';
       const displayAffil = [school ? `校名：${school}` : '', subject ? `任教科別：${subject}` : ''].filter(Boolean).join('　｜　') || '教育部 115 數位與 AI 教學指引自學認證';
 
-      // 背景底色（溫潤象牙白）
-      ctx.fillStyle = '#FAF9F6';
+      ctx.fillStyle = '#faf9f5';
       ctx.fillRect(0, 0, W, H);
 
-      // 外層深墨綠雙邊框
-      ctx.strokeStyle = '#14362B';
+      ctx.strokeStyle = '#0f3d33';
       ctx.lineWidth = 14;
       ctx.strokeRect(36, 36, W - 72, H - 72);
-      ctx.strokeStyle = '#C89B3C';
+      ctx.strokeStyle = '#c59638';
       ctx.lineWidth = 4;
       ctx.strokeRect(56, 56, W - 112, H - 112);
 
-      // 頂部深墨綠橫幅
-      ctx.fillStyle = '#14362B';
+      ctx.fillStyle = '#0f3d33';
       ctx.fillRect(58, 58, W - 116, 260);
 
-      // 橫幅文字
-      ctx.fillStyle = '#D4AF37';
+      ctx.fillStyle = '#f5d08a';
       ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('MINISTRY OF EDUCATION • 115 DIGITAL & AI GUIDE', W / 2, 128);
@@ -1514,77 +1751,71 @@
       ctx.font = 'bold 46px "Noto Serif TC", serif';
       ctx.fillText('115年中小學教師數位與AI教學指引', W / 2, 200);
 
-      ctx.fillStyle = '#E6C880';
+      ctx.fillStyle = '#f5d08a';
       ctx.font = 'bold 34px "Noto Sans TC", sans-serif';
       ctx.fillText(tier.passed ? '核心素養通過證書暨成績單' : '核心素養自評學習成績單', W / 2, 265);
 
-      // 頒發對象區塊
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#78716c';
       ctx.font = '600 26px "Noto Sans TC", sans-serif';
       ctx.fillText('頒 發 予', W / 2, 395);
 
-      ctx.fillStyle = '#14362B';
+      ctx.fillStyle = '#0f3d33';
       ctx.font = 'bold 64px "Noto Serif TC", serif';
       ctx.fillText(displayName, W / 2, 478);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#57534e';
       ctx.font = '500 26px "Noto Sans TC", sans-serif';
       ctx.fillText(displayAffil, W / 2, 530);
 
-      // 分隔線
-      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeStyle = '#e7e5e4';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(130, 570);
       ctx.lineTo(W - 130, 570);
       ctx.stroke();
 
-      // 分數與稱號卡片
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#D4AF37';
+      ctx.strokeStyle = '#c59638';
       ctx.lineWidth = 3;
       ctx.fillRect(110, 605, W - 220, 210);
       ctx.strokeRect(110, 605, W - 220, 210);
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#78716c';
       ctx.font = '600 24px "Noto Sans TC", sans-serif';
       ctx.fillText('測驗總分', 165, 665);
 
-      ctx.fillStyle = '#14362B';
+      ctx.fillStyle = '#0f3d33';
       ctx.font = '900 84px "Noto Sans TC", sans-serif';
       ctx.fillText(`${r.score}`, 160, 765);
       ctx.font = '600 28px "Noto Sans TC", sans-serif';
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#78716c';
       ctx.fillText('分', 315, 762);
 
-      // 中線
-      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeStyle = '#e7e5e4';
       ctx.beginPath();
       ctx.moveTo(390, 640);
       ctx.lineTo(390, 780);
       ctx.stroke();
 
-      // 稱號與等級
-      ctx.fillStyle = '#C89B3C';
+      ctx.fillStyle = '#c59638';
       ctx.font = 'bold 38px "Noto Sans TC", sans-serif';
       ctx.fillText(tier.title, 430, 700);
 
-      ctx.fillStyle = '#1E4D3D';
+      ctx.fillStyle = '#145345';
       ctx.font = '600 25px "Noto Sans TC", sans-serif';
       ctx.fillText(tier.status, 430, 755);
 
-      // 通過認證圓形印章（60分以上繪製）
       if (tier.passed) {
         ctx.save();
         ctx.translate(880, 460);
         ctx.rotate(-0.18);
         ctx.beginPath();
         ctx.arc(0, 0, 72, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(200, 155, 60, 0.14)';
+        ctx.fillStyle = 'rgba(197, 150, 56, 0.14)';
         ctx.fill();
         ctx.lineWidth = 5;
-        ctx.strokeStyle = '#C89B3C';
+        ctx.strokeStyle = '#c59638';
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(0, 0, 60, 0, Math.PI * 2);
@@ -1592,7 +1823,7 @@
         ctx.stroke();
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#B45309';
+        ctx.fillStyle = '#b45309';
         ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
         ctx.fillText('PASS', 0, -10);
         ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
@@ -1600,35 +1831,31 @@
         ctx.restore();
       }
 
-      // 五大核心向度掌握度條形圖
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#14362B';
+      ctx.fillStyle = '#0f3d33';
       ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
       ctx.fillText('五大核心向度掌握度', 110, 885);
 
       DIMENSIONS.forEach((dim, i) => {
         const y = 935 + i * 74;
         const rate = r.dimRates[i] || 0;
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#292524';
         ctx.font = '600 24px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(`${i + 1}. ${dim}`, 110, y);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = rate >= 50 ? '#14362B' : '#E11D48';
+        ctx.fillStyle = rate >= 50 ? '#0f3d33' : '#dc2626';
         ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
         ctx.fillText(`${rate}%`, W - 110, y);
 
-        // 進度條底軌
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#e7e5e4';
         ctx.fillRect(110, y + 14, W - 220, 20);
-        // 進度條填滿
-        ctx.fillStyle = rate >= 50 ? '#1E4D3D' : '#E11D48';
+        ctx.fillStyle = rate >= 50 ? '#145345' : '#dc2626';
         ctx.fillRect(110, y + 14, ((W - 220) * rate) / 100, 20);
       });
 
-      // 底部資訊與署名
-      ctx.strokeStyle = '#CBD5E1';
+      ctx.strokeStyle = '#d6d3d1';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(110, 1340);
@@ -1636,13 +1863,13 @@
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#78716c';
       ctx.font = '500 22px "Noto Sans TC", sans-serif';
       ctx.fillText(`完成時間：${r.ts}`, 110, 1390);
       ctx.fillText(`證書編號：${r.certId}`, 110, 1430);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#14362B';
+      ctx.fillStyle = '#0f3d33';
       ctx.font = 'bold 28px "Noto Serif TC", serif';
       ctx.fillText('三民家商黃一軒設計', W - 110, 1412);
     }
@@ -1660,8 +1887,7 @@
 
     function openMobileImgModal() {
       drawCertificateCanvas();
-      const canvas = document.getElementById('cert-canvas');
-      document.getElementById('mobile-cert-img').src = canvas.toDataURL('image/png');
+      document.getElementById('mobile-cert-img').src = document.getElementById('cert-canvas').toDataURL('image/png');
       document.getElementById('mobile-img-modal').classList.remove('hidden');
     }
 
@@ -1682,7 +1908,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ---------- 7. 管理者後台（密碼 5678，絕不於介面顯現） ----------
+    // ---------- 8. 管理者後台（密碼 5678，介面絕不顯現） ----------
     function checkAdminAuthView() {
       const isAuthed = sessionStorage.getItem(SESSION_KEY_ADMIN) === '1';
       document.getElementById('admin-login-view').classList.toggle('hidden', isAuthed);
@@ -1718,11 +1944,7 @@
       ['charts', 'records', 'gas'].forEach((s) => {
         document.getElementById(`admin-sub-${s}`).classList.toggle('hidden', s !== sub);
         const btn = document.getElementById(`subnav-${s}`);
-        if (s === sub) {
-          btn.className = 'min-h-[52px] px-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-forest shadow-sm transition-all';
-        } else {
-          btn.className = 'min-h-[52px] px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition-all';
-        }
+        btn.className = 'min-h-[50px] px-2 rounded-lg text-sm sm:text-base font-bold transition-all ' + (s === sub ? 'bg-white text-emeraldDeep shadow-sm' : 'text-stone-600');
       });
     }
 
@@ -1743,16 +1965,16 @@
           const data = await res.json();
           if (Array.isArray(data.records) && data.records.length > 0) {
             records = data.records.reverse();
-            document.getElementById('stats-mode-dot').className = 'w-2.5 h-2.5 rounded-full bg-forest';
+            document.getElementById('stats-mode-dot').className = 'w-3 h-3 rounded-full bg-emeraldDeep';
             document.getElementById('stats-mode-label').textContent = `雲端試算表即時同步（共 ${records.length} 筆）`;
           } else {
             records = [...localList, ...DEMO_RECORDS];
-            document.getElementById('stats-mode-dot').className = 'w-2.5 h-2.5 rounded-full bg-gold';
+            document.getElementById('stats-mode-dot').className = 'w-3 h-3 rounded-full bg-warmGold';
             document.getElementById('stats-mode-label').textContent = '雲端尚無紀錄（暫顯示示範＋本機數據）';
           }
         } catch (err) {
           records = [...localList, ...DEMO_RECORDS];
-          document.getElementById('stats-mode-dot').className = 'w-2.5 h-2.5 rounded-full bg-roseWarn';
+          document.getElementById('stats-mode-dot').className = 'w-3 h-3 rounded-full bg-crimson';
           document.getElementById('stats-mode-label').textContent = '雲端讀取失敗（暫顯示示範＋本機數據）';
         }
       } else {
@@ -1766,8 +1988,7 @@
       const total = records.length || 1;
       const scores = records.map((r) => Number(r.score) || 0);
       const avgScore = Math.round(scores.reduce((a, b) => a + b, 0) / total);
-      const passCount = scores.filter((s) => s >= 60).length;
-      const passRate = Math.round((passCount / total) * 100);
+      const passRate = Math.round((scores.filter((s) => s >= 60).length / total) * 100);
 
       const qCorrectRates = [];
       const qOptionCounts = [];
@@ -1805,28 +2026,27 @@
         return Math.round(qIndices.reduce((s, qi) => s + qCorrectRates[qi], 0) / qIndices.length);
       });
 
-      // 逐題迷思卡片
       const optLetters = ['A', 'B', 'C', 'D'];
       document.getElementById('misconception-cards').innerHTML = QUIZ_DATA.map((q, idx) => {
         const rate = qCorrectRates[idx];
         const isWarn = rate < 60;
         return `
-          <div class="p-4 rounded-xl border ${isWarn ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200 bg-paper'} space-y-2.5">
+          <div class="p-4 rounded-2xl border-2 ${isWarn ? 'border-red-200 bg-red-50/30' : 'border-stone-200 bg-paper'} space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-xs sm:text-sm text-ink">Q${q.id}・${q.short}</div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isWarn ? 'bg-roseWarn text-white' : 'bg-emerald-100 text-forest'}">答對率 ${rate}%</span>
+              <div class="font-bold text-sm sm:text-base text-charcoal">Q${q.id}・${q.short}</div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isWarn ? 'bg-crimson text-white' : 'bg-emerald-100 text-emeraldDeep'}">答對率 ${rate}%</span>
             </div>
-            <div class="space-y-1.5">
+            <div class="space-y-2">
               ${qOptionCounts[idx].map((cnt, oIdx) => {
                 const pct = Math.round((cnt / total) * 100);
                 const isAns = oIdx === q.answer;
                 return `
-                  <div class="flex items-center gap-2 text-xs">
-                    <span class="w-6 font-bold ${isAns ? 'text-forest' : 'text-slate-500'}">${optLetters[oIdx]}${isAns ? '✓' : ''}</span>
-                    <div class="flex-1 h-2 bg-slate-200/80 rounded-full overflow-hidden">
-                      <div class="h-full rounded-full ${isAns ? 'bg-forest' : 'bg-slate-400'}" style="width:${pct}%"></div>
+                  <div class="flex items-center gap-2 text-sm">
+                    <span class="w-7 font-bold ${isAns ? 'text-emeraldDeep' : 'text-stone-500'}">${optLetters[oIdx]}${isAns ? '✓' : ''}</span>
+                    <div class="flex-1 h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full ${isAns ? 'bg-emeraldDeep' : 'bg-stone-400'}" style="width:${pct}%"></div>
                     </div>
-                    <span class="w-16 text-right text-[11px] text-slate-600">${cnt}人 (${pct}%)</span>
+                    <span class="w-20 text-right text-xs font-semibold text-stone-600">${cnt}人 (${pct}%)</span>
                   </div>
                 `;
               }).join('')}
@@ -1835,18 +2055,17 @@
         `;
       }).join('');
 
-      // 填答明細（手機卡片 + 桌面表格，無教育階段）
       document.getElementById('records-mobile-list').innerHTML = records.slice(0, 50).map((r) => {
         const t = getTierByScore(r.score);
         const secText = r.quizSec ? `${Math.floor(r.quizSec / 60)}分${r.quizSec % 60}秒` : '--';
         return `
-          <div class="p-4 rounded-xl border border-slate-200 bg-paper space-y-1.5 text-xs">
+          <div class="p-4 rounded-xl border border-stone-200 bg-paper space-y-1.5 text-sm">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-ink">${r.name || '匿名'}｜${r.school || '匿名'}（${r.subject || '匿名'}）</span>
-              <span class="px-2 py-0.5 rounded-full font-bold ${t.passed ? 'bg-emerald-100 text-forest' : 'bg-rose-100 text-roseWarn'}">${r.score} 分</span>
+              <span class="font-bold text-charcoal">${r.name || '匿名'}｜${r.school || '匿名'}（${r.subject || '匿名'}）</span>
+              <span class="px-2.5 py-0.5 rounded-full font-bold ${t.passed ? 'bg-emerald-100 text-emeraldDeep' : 'bg-red-100 text-crimson'}">${r.score} 分</span>
             </div>
-            <div class="font-semibold text-gold">${t.title}</div>
-            <div class="text-[11px] text-slate-500">${r.ts}｜耗時：${secText}</div>
+            <div class="font-bold text-goldAccent">${t.title}</div>
+            <div class="text-xs text-stone-500">${r.ts}｜耗時：${secText}</div>
           </div>
         `;
       }).join('');
@@ -1856,16 +2075,15 @@
         const secText = r.quizSec ? `${Math.floor(r.quizSec / 60)}分${r.quizSec % 60}秒` : '--';
         return `
           <tr>
-            <td class="p-3 text-slate-500 whitespace-nowrap">${r.ts}</td>
-            <td class="p-3 font-medium text-ink">${r.name || '匿名'} / ${r.school || '匿名'} / ${r.subject || '匿名'}</td>
-            <td class="p-3 text-center font-bold ${t.passed ? 'text-forest' : 'text-roseWarn'}">${r.score}</td>
-            <td class="p-3 font-semibold text-gold">${t.title}</td>
-            <td class="p-3 text-center text-slate-500 whitespace-nowrap">${secText}</td>
+            <td class="p-3 text-stone-500 whitespace-nowrap">${r.ts}</td>
+            <td class="p-3 font-medium text-charcoal">${r.name || '匿名'} / ${r.school || '匿名'} / ${r.subject || '匿名'}</td>
+            <td class="p-3 text-center font-bold ${t.passed ? 'text-emeraldDeep' : 'text-crimson'}">${r.score}</td>
+            <td class="p-3 font-bold text-goldAccent">${t.title}</td>
+            <td class="p-3 text-center text-stone-500 whitespace-nowrap">${secText}</td>
           </tr>
         `;
       }).join('');
 
-      // 重繪 4 張 Chart.js 圖表
       Object.keys(chartInstances).forEach((k) => {
         if (chartInstances[k]) { chartInstances[k].destroy(); chartInstances[k] = null; }
       });
@@ -1877,7 +2095,7 @@
           datasets: [{
             label: '答對率 (%)',
             data: qCorrectRates,
-            backgroundColor: qCorrectRates.map((r) => (r < 60 ? '#E11D48' : '#14362B')),
+            backgroundColor: qCorrectRates.map((r) => (r < 60 ? '#dc2626' : '#0f3d33')),
             borderRadius: 6,
             maxBarThickness: 28,
           }],
@@ -1896,7 +2114,7 @@
           datasets: [{
             label: '人數',
             data: titleBuckets,
-            backgroundColor: ['#C89B3C', '#14362B', '#1E4D3D', '#94A3B8'],
+            backgroundColor: ['#c59638', '#0f3d33', '#145345', '#a8a29e'],
             borderRadius: 6,
             maxBarThickness: 28,
           }],
@@ -1916,15 +2134,15 @@
           datasets: [{
             label: '平均掌握度 (%)',
             data: dimAvgs,
-            backgroundColor: 'rgba(20, 54, 43, 0.16)',
-            borderColor: '#14362B',
-            pointBackgroundColor: '#14362B',
+            backgroundColor: 'rgba(15, 61, 51, 0.16)',
+            borderColor: '#0f3d33',
+            pointBackgroundColor: '#0f3d33',
             borderWidth: 2,
           }],
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 10 } } } },
+          scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 11 } } } },
           plugins: { legend: { display: false } },
         },
       });
@@ -1946,9 +2164,9 @@
         data: {
           labels: ['AI 倫理', '基礎與技術', '賦能教學', '專業發展'],
           datasets: [
-            { label: '取得理解', data: lv1, backgroundColor: '#CBD5E1', borderRadius: 4 },
-            { label: '深化應用', data: lv2, backgroundColor: '#1E4D3D', borderRadius: 4 },
-            { label: '創造轉型', data: lv3, backgroundColor: '#C89B3C', borderRadius: 4 },
+            { label: '取得理解', data: lv1, backgroundColor: '#d6d3d1', borderRadius: 4 },
+            { label: '深化應用', data: lv2, backgroundColor: '#145345', borderRadius: 4 },
+            { label: '創造轉型', data: lv3, backgroundColor: '#c59638', borderRadius: 4 },
           ],
         },
         options: {
@@ -1959,7 +2177,7 @@
       });
     }
 
-    // ---------- 8. 試算表設定與 Toast ----------
+    // ---------- 9. 試算表設定與 Toast ----------
     function saveGasUrl() {
       const url = document.getElementById('gas-url-input').value.trim();
       if (!url || !url.startsWith('https://')) {
